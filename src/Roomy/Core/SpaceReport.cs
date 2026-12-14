@@ -15,7 +15,8 @@ public static class SpaceReport
         DateTime when, string title, string foldersHeading, string filesHeading)
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"{title} · {rootPath} · {when:yyyy-MM-dd HH:mm}");
+        // Invariant: ":" in a format string is the region's time separator, which is "." in some Windows settings.
+        sb.AppendLine($"{title} · {rootPath} · {when.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)}");
         if (driveTotal is { } total && driveFree is { } free)
             sb.AppendLine($"{Format.Bytes(total - free)} used of {Format.Bytes(total)}, {Format.Bytes(free)} free");
         sb.AppendLine($"Folders shown down to {MaxDepth} levels and {Format.Bytes(MinFolderSize)} or more.");
