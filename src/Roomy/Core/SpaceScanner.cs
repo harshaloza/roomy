@@ -23,6 +23,7 @@ public sealed class SpaceScanner
     long _files, _bytes, _bigFloor = 50L * 1024 * 1024;
     readonly object _gate = new();
     readonly List<BigFile> _big = [];
+    readonly Dictionary<string, long> _rootFiles = new(StringComparer.OrdinalIgnoreCase);
 
     public long Files => Interlocked.Read(ref _files);
     public long Bytes => Interlocked.Read(ref _bytes);
@@ -31,6 +32,9 @@ public sealed class SpaceScanner
     {
         get { lock (_gate) return _big.OrderByDescending(b => b.Size).Take(BigCount).ToList(); }
     }
+
+    /// <summary>Files sitting directly in the scanned root, such as pagefile.sys, by name.</summary>
+    public IReadOnlyDictionary<string, long> RootFiles => _rootFiles;
 
     static readonly EnumerationOptions Flat = new()
     {
@@ -67,6 +71,7 @@ public sealed class SpaceScanner
                 {
                     fileBytes += len;
                     fileCount++;
+                    if (depth == 0) _rootFiles[name] = len;
                     if (len > Interlocked.Read(ref _bigFloor)) Track(Path.Combine(node.FullPath, name), len);
                 }
             }

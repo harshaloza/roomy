@@ -811,4 +811,22 @@
   <data name="CheckForUpdatesHint" xml:space="preserve">
     <value>При запуске Roomy узнаёт у GitHub номер последней версии. Ничего не скачивается и не устанавливается, данные о вашем ПК не отправляются.</value>
   </data>
+  <data name="GrewTitle" xml:space="preserve">
+    <value>Что выросло</value>
+  </data>
+  <data name="GrewSince" xml:space="preserve">
+    <value>{0} с прошлого скана ({1}).</value>
+  </data>
+  <data name="GrewFirstScan" xml:space="preserve">
+    <value>Roomy запомнит этот скан. Просканируйте снова в другой день, чтобы увидеть, что выросло.</value>
+  </data>
+  <data name="GrewNothing" xml:space="preserve">
+    <value>Ничего не выросло на {0} или больше.</value>
+  </data>
+  <data name="GrewFilesIn" xml:space="preserve">
+    <value>Файлы в {0}</value>
+  </data>
+  <data name="ShowInMap" xml:space="preserve">
+    <value>Показать на карте</value>
+  </data>
 </root>

@@ -811,4 +811,22 @@
   <data name="CheckForUpdatesHint" xml:space="preserve">
     <value>Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado.</value>
   </data>
+  <data name="GrewTitle" xml:space="preserve">
+    <value>O que cresceu</value>
+  </data>
+  <data name="GrewSince" xml:space="preserve">
+    <value>{0} desde a última análise ({1}).</value>
+  </data>
+  <data name="GrewFirstScan" xml:space="preserve">
+    <value>O Roomy vai lembrar desta análise. Analise de novo outro dia para ver o que cresceu.</value>
+  </data>
+  <data name="GrewNothing" xml:space="preserve">
+    <value>Nada cresceu {0} ou mais.</value>
+  </data>
+  <data name="GrewFilesIn" xml:space="preserve">
+    <value>Arquivos em {0}</value>
+  </data>
+  <data name="ShowInMap" xml:space="preserve">
+    <value>Mostrar no mapa</value>
+  </data>
 </root>

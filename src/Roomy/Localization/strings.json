@@ -2151,6 +2151,54 @@
       "zh-Hans": "Roomy 打开时会向 GitHub 查询最新版本号。不会下载或安装任何内容，也不会发送你电脑的任何信息。",
       "vi": "Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.",
       "pt-BR": "Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado."
+    },
+    {
+      "key": "GrewTitle",
+      "en": "What grew",
+      "ru": "Что выросло",
+      "zh-Hans": "哪些变大了",
+      "vi": "Những gì tăng lên",
+      "pt-BR": "O que cresceu"
+    },
+    {
+      "key": "GrewSince",
+      "en": "{0} since your scan {1}.",
+      "ru": "{0} с прошлого скана ({1}).",
+      "zh-Hans": "与上次扫描（{1}）相比：{0}。",
+      "vi": "{0} so với lần quét trước ({1}).",
+      "pt-BR": "{0} desde a última análise ({1})."
+    },
+    {
+      "key": "GrewFirstScan",
+      "en": "Roomy will remember this scan. Scan again another day to see what got bigger.",
+      "ru": "Roomy запомнит этот скан. Просканируйте снова в другой день, чтобы увидеть, что выросло.",
+      "zh-Hans": "Roomy 会记住这次扫描。改天再扫描一次，即可查看哪些内容变大了。",
+      "vi": "Roomy sẽ ghi nhớ lần quét này. Hãy quét lại vào hôm khác để xem những gì đã tăng lên.",
+      "pt-BR": "O Roomy vai lembrar desta análise. Analise de novo outro dia para ver o que cresceu."
+    },
+    {
+      "key": "GrewNothing",
+      "en": "Nothing grew by {0} or more.",
+      "ru": "Ничего не выросло на {0} или больше.",
+      "zh-Hans": "没有任何内容增长 {0} 或以上。",
+      "vi": "Không có gì tăng từ {0} trở lên.",
+      "pt-BR": "Nada cresceu {0} ou mais."
+    },
+    {
+      "key": "GrewFilesIn",
+      "en": "Files in {0}",
+      "ru": "Файлы в {0}",
+      "zh-Hans": "{0} 中的文件",
+      "vi": "Tệp trong {0}",
+      "pt-BR": "Arquivos em {0}"
+    },
+    {
+      "key": "ShowInMap",
+      "en": "Show in the map",
+      "ru": "Показать на карте",
+      "zh-Hans": "在地图中显示",
+      "vi": "Hiện trên bản đồ",
+      "pt-BR": "Mostrar no mapa"
     }
   ]
 }

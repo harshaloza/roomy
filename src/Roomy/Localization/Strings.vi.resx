@@ -811,4 +811,22 @@
   <data name="CheckForUpdatesHint" xml:space="preserve">
     <value>Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.</value>
   </data>
+  <data name="GrewTitle" xml:space="preserve">
+    <value>Những gì tăng lên</value>
+  </data>
+  <data name="GrewSince" xml:space="preserve">
+    <value>{0} so với lần quét trước ({1}).</value>
+  </data>
+  <data name="GrewFirstScan" xml:space="preserve">
+    <value>Roomy sẽ ghi nhớ lần quét này. Hãy quét lại vào hôm khác để xem những gì đã tăng lên.</value>
+  </data>
+  <data name="GrewNothing" xml:space="preserve">
+    <value>Không có gì tăng từ {0} trở lên.</value>
+  </data>
+  <data name="GrewFilesIn" xml:space="preserve">
+    <value>Tệp trong {0}</value>
+  </data>
+  <data name="ShowInMap" xml:space="preserve">
+    <value>Hiện trên bản đồ</value>
+  </data>
 </root>

@@ -23,7 +23,9 @@
     <Compile Include="../../src/Roomy/Core/SpaceReport.cs" Link="Core/SpaceReport.cs" />
     <Compile Include="../../src/Roomy/Core/SpaceScanner.cs" Link="Core/SpaceScanner.cs" />
     <Compile Include="../../src/Roomy/Core/DiskLabel.cs" Link="Core/DiskLabel.cs" />
+    <Compile Include="../../src/Roomy/Core/SpaceHistory.cs" Link="Core/SpaceHistory.cs" />
     <Compile Include="../../src/Roomy/Core/Steam.cs" Link="Core/Steam.cs" />
+    <Compile Include="../../src/Roomy/Core/DemoData.cs" Link="Core/DemoData.cs" />
     <Compile Include="../../src/Roomy/Core/Format.cs" Link="Core/Format.cs" />
     <Compile Include="../../src/Roomy/Core/CrashLog.cs" Link="Core/CrashLog.cs" />
     <Compile Include="../../src/Roomy/Core/Platform.cs" Link="Core/Platform.cs" />

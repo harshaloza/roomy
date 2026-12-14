@@ -53,7 +53,7 @@ Most cleaners stick to temp files and the Recycle Bin, and Windows' own tools mi
 | 🗂️ | Leftover AppData folders from apps you've uninstalled (50 MB+, untouched for 3+ months) | Your call |
 | 💤 | The hidden hibernation file, often 6–16 GB (turns hibernation off through Windows, and back on from Settings) | Your call |
 
-Plus a **Space map** that lets you click down through any drive folder by folder and see the biggest files on your PC.
+Plus a **Space map** that lets you click down through any drive folder by folder, see the biggest files on your PC, and find out **what grew** since an earlier scan.
 
 ## Background checks
 
@@ -80,6 +80,7 @@ Preferences, reminder cooldowns and snooze times stay in `%LOCALAPPDATA%\Roomy\s
 - **In-use files are skipped**, never forced. The one exception is a file the app using it has marked as OK to delete. That file is removed, and its space comes back once the app closes it.
 - **"Your call" items start unticked** and ask for confirmation before anything is removed.
 - **No telemetry, no accounts.** The only thing Roomy ever sends is one request to GitHub when it opens, asking for the latest version number so it can tell you when there's a new one. Nothing is downloaded and nothing about your PC is sent. Turn it off in Settings; the Microsoft Store version never checks, since the Store updates it. If Roomy ever crashes, it writes the error to `%LOCALAPPDATA%\Roomy\crash.log` on your PC so you can attach it to an issue. It's never sent anywhere.
+- **Scan history stays on your PC.** To show what grew, Roomy saves the names and sizes of main folders from up to 12 earlier space map scans per drive in `%LOCALAPPDATA%\Roomy\space-*.json`. Delete those files any time to forget them.
 - **Your choice of permanent or Recycle Bin.** By default, cleaned files are deleted for good, and Roomy says so before you confirm. Turn on *Send files from Downloads to the Recycle Bin* in Settings to be able to restore old installers and downloads. If a file is too big for the bin, Windows asks before deleting it.
 - **No admin needed.** Roomy runs as a normal user. Only the *Windows leftovers* category (Windows Update downloads, Delivery Optimization cache, the Windows temp folder, system crash dumps) needs admin, and Roomy only asks if you click *Restart as admin*. Without it, that category is skipped.
 - **Background checks never delete.** They only read free space and cache sizes, then show a reminder. Every cleanup is something you start.

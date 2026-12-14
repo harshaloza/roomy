@@ -68,6 +68,11 @@ public sealed class SpaceMapVM : ObservableObject
     public ObservableCollection<SpaceRowVM> Rows { get; } = [];
     public ObservableCollection<CrumbVM> Crumbs { get; } = [];
     public ObservableCollection<BigFileVM> BigFiles { get; } = [];
+    public ObservableCollection<GrowthVM> Grew { get; } = [];
+
+    string _grewText = "";
+    /// <summary>One line above the list: the total change since the earlier scan, or why there's nothing to compare yet.</summary>
+    public string GrewText { get => _grewText; private set => Set(ref _grewText, value); }
 
     bool _scanning;
     public bool IsScanning
@@ -130,6 +135,7 @@ public sealed class SpaceMapVM : ObservableObject
         {
             IReadOnlyList<BigFile> big;
             SpaceNode root;
+            GrowthReport? growth;
             if (_main.IsDemo)
             {
                 for (int i = 1; i <= 12; i++)
@@ -139,6 +145,7 @@ public sealed class SpaceMapVM : ObservableObject
                 }
                 root = DemoData.SpaceTree();
                 big = DemoData.BigFiles();
+                growth = SpaceGrowth.Compare(root, DemoData.RootFiles, DemoData.EarlierScan());
             }
             else
             {
@@ -149,6 +156,7 @@ public sealed class SpaceMapVM : ObservableObject
                 try { root = await Task.Run(() => scanner.Scan(drive.Root)); }
                 finally { timer.Stop(); }
                 big = scanner.BigFiles;
+                growth = await Task.Run(() => CompareAndRemember(root, scanner.RootFiles, drive));
             }
 
             root.Name = drive.Title;
@@ -157,6 +165,7 @@ public sealed class SpaceMapVM : ObservableObject
             _unseen = Math.Max(0, drive.Used - root.Size);
             BigFiles.Clear();
             foreach (var b in big) BigFiles.Add(new BigFileVM(b));
+            ShowGrowth(growth);
             Navigate(root);
             HasData = true;
         }
@@ -175,6 +184,29 @@ public sealed class SpaceMapVM : ObservableObject
         {
             IsScanning = false;
         }
+    }
+
+    static GrowthReport? CompareAndRemember(SpaceNode root, IReadOnlyDictionary<string, long> rootFiles, DriveVM drive)
+    {
+        var history = new SpaceHistory(SpaceHistory.DefaultPath(drive.Root, Admin.IsElevated));
+        var now = DateTimeOffset.Now;
+        var before = history.Baseline(drive.Total, now);
+        history.Add(SpaceGrowth.Capture(root, rootFiles, drive.Total, now));
+        return before is null ? null : SpaceGrowth.Compare(root, rootFiles, before);
+    }
+
+    void ShowGrowth(GrowthReport? growth)
+    {
+        Grew.Clear();
+        if (growth is null)
+        {
+            GrewText = S.GrewFirstScan;
+            return;
+        }
+        foreach (var g in growth.Items) Grew.Add(new GrowthVM(g, Navigate));
+        var total = (growth.Total < 0 ? "−" : growth.Total > 0 ? "+" : "") + Format.Bytes(Math.Abs(growth.Total));
+        GrewText = Loc.Format("GrewSince", total, Format.Ago(growth.Since.LocalDateTime));
+        if (growth.Items.Count == 0) GrewText += " " + Loc.Format("GrewNothing", Format.Bytes(SpaceGrowth.MinGrowth));
     }
 
     void Navigate(SpaceNode node)
@@ -268,6 +300,34 @@ public sealed class SpaceRowVM : ObservableObject
 public sealed record CrumbVM(string Name, bool IsFirst, ICommand Command)
 {
     public bool ShowSeparator => !IsFirst;
+}
+
+public sealed class GrowthVM
+{
+    public GrowthVM(Growth growth, Action<SpaceNode> navigate)
+    {
+        var name = Path.GetFileName(growth.FullPath);
+        Name = growth.OwnFiles ? Loc.Format("GrewFilesIn", name) : name;
+        Folder = Path.GetDirectoryName(growth.FullPath) ?? "";
+        GrownText = "+" + Format.Bytes(growth.Bytes);
+        if (growth.Node is { } node)
+        {
+            ShowCommand = new RelayCommand(() => navigate(node));
+            Hint = S.ShowInMap;
+        }
+        else
+        {
+            ShowCommand = new RelayCommand(() => Shell.Reveal(growth.FullPath));
+            Hint = S.ShowInExplorer;
+        }
+    }
+
+    public string Name { get; }
+    public string Folder { get; }
+    public string GrownText { get; }
+    public string Hint { get; }
+    public string AccessibleName => $"{Name}, {GrownText}";
+    public ICommand ShowCommand { get; }
 }
 
 public sealed class BigFileVM

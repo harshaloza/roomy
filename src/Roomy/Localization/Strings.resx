@@ -811,4 +811,22 @@
   <data name="CheckForUpdatesHint" xml:space="preserve">
     <value>When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.</value>
   </data>
+  <data name="GrewTitle" xml:space="preserve">
+    <value>What grew</value>
+  </data>
+  <data name="GrewSince" xml:space="preserve">
+    <value>{0} since your scan {1}.</value>
+  </data>
+  <data name="GrewFirstScan" xml:space="preserve">
+    <value>Roomy will remember this scan. Scan again another day to see what got bigger.</value>
+  </data>
+  <data name="GrewNothing" xml:space="preserve">
+    <value>Nothing grew by {0} or more.</value>
+  </data>
+  <data name="GrewFilesIn" xml:space="preserve">
+    <value>Files in {0}</value>
+  </data>
+  <data name="ShowInMap" xml:space="preserve">
+    <value>Show in the map</value>
+  </data>
 </root>

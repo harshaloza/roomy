@@ -144,6 +144,29 @@ public static class DemoData
         return node;
     }
 
+    public static IReadOnlyDictionary<string, long> RootFiles { get; } =
+        new Dictionary<string, long> { ["pagefile.sys"] = Gb(8.0), ["hiberfil.sys"] = Gb(3.9) };
+
+    /// <summary>The same drive three weeks ago, for "What grew".</summary>
+    public static SpaceSnapshot EarlierScan()
+    {
+        var before = SpaceGrowth.Capture(SpaceTree(), RootFiles, Gb(237.9), DateTimeOffset.Now.AddDays(-22));
+        long total = 0;
+        void Smaller(string path, double gb)
+        {
+            total += Gb(gb);
+            for (string? p = path; !string.IsNullOrEmpty(p); p = Path.GetDirectoryName(p))
+                if (before.Folders.ContainsKey(p)) before.Folders[p] -= Gb(gb);
+        }
+        Smaller(@"Program Files (x86)\Steam", 14.2);
+        Smaller(@"Users\you\AppData\Local\Docker", 5.1);
+        Smaller(@"Users\you\Downloads", 3.4);
+        Smaller(@"Users\you\AppData\Local\npm-cache", 1.6);
+        Smaller(@"Windows", 2.3);
+        before.RootFiles["pagefile.sys"] -= Gb(4.0);
+        return before with { Size = before.Size - total - Gb(4.0) };
+    }
+
     public static IReadOnlyList<BigFile> BigFiles() =>
     [
         new(@"C:\pagefile.sys", Gb(8.0)),

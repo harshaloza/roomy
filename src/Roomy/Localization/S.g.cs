@@ -813,4 +813,22 @@ public static class S
 
     /// <summary>When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.</summary>
     public static string CheckForUpdatesHint => Loc.Get("CheckForUpdatesHint");
+
+    /// <summary>What grew</summary>
+    public static string GrewTitle => Loc.Get("GrewTitle");
+
+    /// <summary>{0} since your scan {1}.</summary>
+    public static string GrewSince => Loc.Get("GrewSince");
+
+    /// <summary>Roomy will remember this scan. Scan again another day to see what got bigger.</summary>
+    public static string GrewFirstScan => Loc.Get("GrewFirstScan");
+
+    /// <summary>Nothing grew by {0} or more.</summary>
+    public static string GrewNothing => Loc.Get("GrewNothing");
+
+    /// <summary>Files in {0}</summary>
+    public static string GrewFilesIn => Loc.Get("GrewFilesIn");
+
+    /// <summary>Show in the map</summary>
+    public static string ShowInMap => Loc.Get("ShowInMap");
 }

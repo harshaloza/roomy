@@ -494,41 +494,81 @@
                             </Grid>
                         </Border>
 
-                        <Border Grid.Column="2" Style="{StaticResource Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="*" />
-                                </Grid.RowDefinitions>
-                                <StackPanel Margin="18,18,18,8">
-                                    <TextBlock Text="{x:Static loc:S.BiggestFiles}" FontSize="15" FontWeight="SemiBold" />
-                                    <TextBlock Text="{x:Static loc:S.BiggestFilesHint}" FontSize="12"
-                                               Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,14" Visibility="{Binding HasData, Converter={StaticResource VisIf}}">
+                                <StackPanel Margin="0,0,0,8">
+                                    <StackPanel Margin="18,16,18,8">
+                                        <TextBlock Text="{x:Static loc:S.GrewTitle}" FontSize="15" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding GrewText}" FontSize="12" TextWrapping="Wrap"
+                                                   Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <ScrollViewer Padding="8,0" MaxHeight="212" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl ItemsSource="{Binding Grew}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource RowButton}" Command="{Binding ShowCommand}" ToolTip="{Binding Hint}" AutomationProperties.Name="{Binding AccessibleName}">
+                                                        <Grid Height="48" Margin="10,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                                                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                                <TextBlock Text="{Binding Folder}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
+                                                                           TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="1" Text="{Binding GrownText}" FontSize="13" FontWeight="SemiBold"
+                                                                       Foreground="{StaticResource WarnBrush}" VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
                                 </StackPanel>
-                                <ScrollViewer Grid.Row="1" Padding="8,0,8,10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                                    <ItemsControl ItemsSource="{Binding BigFiles}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate>
-                                                <Button Style="{StaticResource RowButton}" Command="{Binding RevealCommand}" ToolTip="{x:Static loc:S.ShowInExplorer}" AutomationProperties.Name="{Binding Name}">
-                                                    <Grid Height="52" Margin="10,0">
-                                                        <Grid.ColumnDefinitions>
-                                                            <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="Auto" />
-                                                        </Grid.ColumnDefinitions>
-                                                        <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
-                                                            <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
-                                                            <TextBlock Text="{Binding Hint}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
-                                                                       TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
-                                                        </StackPanel>
-                                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
-                                                    </Grid>
-                                                </Button>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-                            </Grid>
-                        </Border>
+                            </Border>
+
+                            <Border Grid.Row="1" Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Margin="18,18,18,8">
+                                        <TextBlock Text="{x:Static loc:S.BiggestFiles}" FontSize="15" FontWeight="SemiBold" />
+                                        <TextBlock Text="{x:Static loc:S.BiggestFilesHint}" FontSize="12"
+                                                   Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <ScrollViewer Grid.Row="1" Padding="8,0,8,10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <ItemsControl ItemsSource="{Binding BigFiles}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource RowButton}" Command="{Binding RevealCommand}" ToolTip="{x:Static loc:S.ShowInExplorer}" AutomationProperties.Name="{Binding Name}">
+                                                        <Grid Height="52" Margin="10,0">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="Auto" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                                                                <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                                <TextBlock Text="{Binding Hint}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
+                                                                           TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                        </Grid>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+                        </Grid>
                     </Grid>
 
                     <!-- bottom bar -->

@@ -811,4 +811,22 @@
   <data name="CheckForUpdatesHint" xml:space="preserve">
     <value>Roomy 打开时会向 GitHub 查询最新版本号。不会下载或安装任何内容，也不会发送你电脑的任何信息。</value>
   </data>
+  <data name="GrewTitle" xml:space="preserve">
+    <value>哪些变大了</value>
+  </data>
+  <data name="GrewSince" xml:space="preserve">
+    <value>与上次扫描（{1}）相比：{0}。</value>
+  </data>
+  <data name="GrewFirstScan" xml:space="preserve">
+    <value>Roomy 会记住这次扫描。改天再扫描一次，即可查看哪些内容变大了。</value>
+  </data>
+  <data name="GrewNothing" xml:space="preserve">
+    <value>没有任何内容增长 {0} 或以上。</value>
+  </data>
+  <data name="GrewFilesIn" xml:space="preserve">
+    <value>{0} 中的文件</value>
+  </data>
+  <data name="ShowInMap" xml:space="preserve">
+    <value>在地图中显示</value>
+  </data>
 </root>
