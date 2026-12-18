@@ -131,9 +131,9 @@
                         <WrapPanel Margin="32,14,0,0">
                             <TextBlock Text="{x:Static loc:S.Below}" VerticalAlignment="Center" Margin="0,0,8,0" />
                             <TextBox x:Name="ThresholdBox" Width="58" Padding="6" Background="{StaticResource Surface2Brush}"
-                                     Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource LineBrush}" AutomationProperties.Name="Low-space threshold in GB" />
+                                     Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource LineBrush}" AutomationProperties.Name="{x:Static loc:S.LowSpaceThresholdName}" />
                             <TextBlock Text="{x:Static loc:S.GbCheckEvery}" VerticalAlignment="Center" Margin="8,0" />
-                            <ComboBox x:Name="IntervalBox" Width="118" Style="{StaticResource SettingCombo}" SelectedValuePath="Tag" AutomationProperties.Name="Check interval">
+                            <ComboBox x:Name="IntervalBox" Width="118" Style="{StaticResource SettingCombo}" SelectedValuePath="Tag" AutomationProperties.Name="{x:Static loc:S.CheckIntervalName}">
                                 <ComboBoxItem Content="{x:Static loc:S.Minutes30}" Tag="30" />
                                 <ComboBoxItem Content="{x:Static loc:S.Minutes60}" Tag="60" />
                             </ComboBox>
@@ -154,7 +154,7 @@
         <StackPanel Grid.Row="2" Margin="0,16,0,0">
             <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}" FontSize="12.5" Margin="0,0,0,12" />
             <Grid>
-            <TextBlock x:Name="VersionText" FontSize="12" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" AutomationProperties.Name="Roomy version" />
+            <TextBlock x:Name="VersionText" FontSize="12" Foreground="{StaticResource FaintBrush}" VerticalAlignment="Center" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="{x:Static loc:S.Cancel}" IsCancel="True" Click="Cancel_Click" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
                 <Button x:Name="SaveButton" Content="{x:Static loc:S.SaveSettings}" IsDefault="True" Style="{StaticResource PrimaryButton}" Click="Save_Click" />

@@ -505,6 +505,22 @@
       "pt-BR": "GB, verificar a cada"
     },
     {
+      "key": "LowSpaceThresholdName",
+      "en": "Low-space alert limit in GB",
+      "ru": "Порог предупреждения о нехватке места, ГБ",
+      "zh-Hans": "空间不足提醒阈值（GB）",
+      "vi": "Ngưỡng cảnh báo dung lượng thấp (GB)",
+      "pt-BR": "Limite do alerta de pouco espaço, em GB"
+    },
+    {
+      "key": "CheckIntervalName",
+      "en": "How often to check",
+      "ru": "Как часто проверять",
+      "zh-Hans": "检查间隔",
+      "vi": "Tần suất kiểm tra",
+      "pt-BR": "Frequência da verificação"
+    },
+    {
       "key": "Minutes30",
       "en": "30 minutes",
       "ru": "30 минут",

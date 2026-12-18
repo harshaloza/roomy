@@ -193,6 +193,12 @@
   <data name="GbCheckEvery" xml:space="preserve">
     <value>GB, kiểm tra mỗi</value>
   </data>
+  <data name="LowSpaceThresholdName" xml:space="preserve">
+    <value>Ngưỡng cảnh báo dung lượng thấp (GB)</value>
+  </data>
+  <data name="CheckIntervalName" xml:space="preserve">
+    <value>Tần suất kiểm tra</value>
+  </data>
   <data name="Minutes30" xml:space="preserve">
     <value>30 phút</value>
   </data>

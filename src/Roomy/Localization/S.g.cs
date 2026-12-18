@@ -196,6 +196,12 @@ public static class S
     /// <summary>GB, check every</summary>
     public static string GbCheckEvery => Loc.Get("GbCheckEvery");
 
+    /// <summary>Low-space alert limit in GB</summary>
+    public static string LowSpaceThresholdName => Loc.Get("LowSpaceThresholdName");
+
+    /// <summary>How often to check</summary>
+    public static string CheckIntervalName => Loc.Get("CheckIntervalName");
+
     /// <summary>30 minutes</summary>
     public static string Minutes30 => Loc.Get("Minutes30");
 

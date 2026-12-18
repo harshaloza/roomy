@@ -193,6 +193,12 @@
   <data name="GbCheckEvery" xml:space="preserve">
     <value>GB, verificar a cada</value>
   </data>
+  <data name="LowSpaceThresholdName" xml:space="preserve">
+    <value>Limite do alerta de pouco espaço, em GB</value>
+  </data>
+  <data name="CheckIntervalName" xml:space="preserve">
+    <value>Frequência da verificação</value>
+  </data>
   <data name="Minutes30" xml:space="preserve">
     <value>30 minutos</value>
   </data>

@@ -193,6 +193,12 @@
   <data name="GbCheckEvery" xml:space="preserve">
     <value>GB，检查间隔为</value>
   </data>
+  <data name="LowSpaceThresholdName" xml:space="preserve">
+    <value>空间不足提醒阈值（GB）</value>
+  </data>
+  <data name="CheckIntervalName" xml:space="preserve">
+    <value>检查间隔</value>
+  </data>
   <data name="Minutes30" xml:space="preserve">
     <value>30 分钟</value>
   </data>

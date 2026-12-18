@@ -140,7 +140,7 @@ public sealed class SpaceMapVM : ObservableObject
             {
                 for (int i = 1; i <= 12; i++)
                 {
-                    ProgressText = $"{i * 41_337:N0} files · {Format.Bytes((long)(i * 18.9 * (1L << 30)))}";
+                    ProgressText = $"{i * 41_337:N0} {Loc.Files(i * 41_337)} · {Format.Bytes((long)(i * 18.9 * (1L << 30)))}";
                     await Task.Delay(110);
                 }
                 root = DemoData.SpaceTree();
@@ -151,7 +151,7 @@ public sealed class SpaceMapVM : ObservableObject
             {
                 var scanner = new SpaceScanner();
                 var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
-                timer.Tick += (_, _) => ProgressText = $"{scanner.Files:N0} files · {Format.Bytes(scanner.Bytes)}";
+                timer.Tick += (_, _) => ProgressText = $"{scanner.Files:N0} {Loc.Files(scanner.Files)} · {Format.Bytes(scanner.Bytes)}";
                 timer.Start();
                 try { root = await Task.Run(() => scanner.Scan(drive.Root)); }
                 finally { timer.Stop(); }

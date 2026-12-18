@@ -9,7 +9,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Roomy</RootNamespace>
     <AssemblyName>Roomy</AssemblyName>
-    <Version>0.1.8</Version>
+    <Version>0.1.9</Version>
     <Product>Roomy</Product>
     <Company>krezio</Company>
     <Authors>krezio</Authors>

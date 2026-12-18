@@ -193,6 +193,12 @@
   <data name="GbCheckEvery" xml:space="preserve">
     <value>ГБ, проверять каждые</value>
   </data>
+  <data name="LowSpaceThresholdName" xml:space="preserve">
+    <value>Порог предупреждения о нехватке места, ГБ</value>
+  </data>
+  <data name="CheckIntervalName" xml:space="preserve">
+    <value>Как часто проверять</value>
+  </data>
   <data name="Minutes30" xml:space="preserve">
     <value>30 минут</value>
   </data>
