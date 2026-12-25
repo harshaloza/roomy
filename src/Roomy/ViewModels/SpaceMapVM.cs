@@ -29,6 +29,7 @@ public sealed class SpaceMapVM : ObservableObject
         OpenCurrentCommand = new RelayCommand(() => { if (CurrentPath is { } p) Shell.Open(p); });
         CopyCurrentCommand = new RelayCommand(() => { if (CurrentPath is { } p) CopyPath(p); });
         ExportCommand = new RelayCommand(Export);
+        ToggleGuideCommand = new RelayCommand(() => IsGuideOpen = !IsGuideOpen);
     }
 
     /// <summary>The real folder behind the current view (the drive root when at the top).</summary>
@@ -72,6 +73,16 @@ public sealed class SpaceMapVM : ObservableObject
 
     /// <summary>The drive check: what the big things on this drive are, and what to do about them.</summary>
     public ObservableCollection<FindingVM> Findings { get; } = [];
+
+    bool _guideOpen;
+    /// <summary>The step-by-step guide above the list.</summary>
+    public bool IsGuideOpen
+    {
+        get => _guideOpen;
+        set { if (Set(ref _guideOpen, value)) Raise(nameof(GuideGlyph)); }
+    }
+    public string GuideGlyph => IsGuideOpen ? G.ChevronUp : G.ChevronDown;
+    public ICommand ToggleGuideCommand { get; }
 
     string _checkSummary = "";
     public string CheckSummary { get => _checkSummary; private set => Set(ref _checkSummary, value); }
@@ -222,7 +233,8 @@ public sealed class SpaceMapVM : ObservableObject
     void ShowFindings(IReadOnlyList<Finding> findings)
     {
         Findings.Clear();
-        foreach (var f in findings) Findings.Add(new FindingVM(f, node => { Navigate(node); _main.IsSpaceTab = true; }));
+        foreach (var f in findings) Findings.Add(new FindingVM(f, node => { Navigate(node); _main.IsSpaceTab = true; },
+            _main.IsDemo ? DemoData.Look : FindingProbe.Look));
         var back = findings.Where(f => f.Verdict == Verdict.ComesBack).Sum(f => f.Bytes);
         CheckSummary = findings.Count == 0 ? S.CheckNothing
             : back > 0 ? Loc.Format("CheckSummary", Format.Bytes(back)) : S.CheckSummaryNone;

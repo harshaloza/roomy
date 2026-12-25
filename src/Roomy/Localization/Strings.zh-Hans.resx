@@ -907,4 +907,166 @@
   <data name="WhyWindowsComponents" xml:space="preserve">
     <value>Windows 自身的组件和更新。它看起来比实际大，因为许多文件被重复计算。切勿手动删除。</value>
   </data>
+  <data name="CheckGuideTitle" xml:space="preserve">
+    <value>How to clean a whole drive safely</value>
+  </data>
+  <data name="CheckGuide1" xml:space="preserve">
+    <value>1. Start with the Cleanup tab. It takes care of temporary files and caches.</value>
+  </data>
+  <data name="CheckGuide2" xml:space="preserve">
+    <value>2. Then go through COMES BACK in this list. Open each one with the arrow, and deal with every warning before you delete it.</value>
+  </data>
+  <data name="CheckGuide3" xml:space="preserve">
+    <value>3. Decide on YOUR CALL. One game or emulator you no longer use can free more than everything else together.</value>
+  </data>
+  <data name="CheckGuide4" xml:space="preserve">
+    <value>4. Leave KEEP alone. Windows, Linux or your apps stop working without it.</value>
+  </data>
+  <data name="CheckGuide5" xml:space="preserve">
+    <value>5. Delete in File Explorer, so things go to the Recycle Bin. Use your PC for a day or two, then empty the bin: the space only comes back then.</value>
+  </data>
+  <data name="CheckMistakeTitle" xml:space="preserve">
+    <value>Deleted the wrong thing?</value>
+  </data>
+  <data name="CheckMistake" xml:space="preserve">
+    <value>Don't empty the Recycle Bin. Open it, right-click the item and choose Restore. If Windows says something is too big for the bin, it will be deleted for good, so only agree if you're sure. Shift+Delete skips the bin too.</value>
+  </data>
+  <data name="FactsTitle" xml:space="preserve">
+    <value>What Roomy checked</value>
+  </data>
+  <data name="HowTitle" xml:space="preserve">
+    <value>What to do</value>
+  </data>
+  <data name="UndoTitle" xml:space="preserve">
+    <value>If you deleted it by mistake</value>
+  </data>
+  <data name="FactChecking" xml:space="preserve">
+    <value>Checking…</value>
+  </data>
+  <data name="FactKeys" xml:space="preserve">
+    <value>Signing keys are inside: {0}. Copy them somewhere safe first, because nobody can make the same key again.</value>
+  </data>
+  <data name="FactFinished" xml:space="preserve">
+    <value>Finished apps are inside: {0}. Copy out the ones you want to keep.</value>
+  </data>
+  <data name="FactRunning" xml:space="preserve">
+    <value>Running now: {0}. Close it first if it's working with this folder.</value>
+  </data>
+  <data name="FactNotRunning" xml:space="preserve">
+    <value>No program that uses it was found running.</value>
+  </data>
+  <data name="FactChangedToday" xml:space="preserve">
+    <value>Something in it changed in the last day, so it may still be in use.</value>
+  </data>
+  <data name="FactChanged" xml:space="preserve">
+    <value>Last changed {0}.</value>
+  </data>
+  <data name="FactUninstaller" xml:space="preserve">
+    <value>It has its own uninstaller: {0}. Use that instead of deleting the folder.</value>
+  </data>
+  <data name="FactPartly" xml:space="preserve">
+    <value>Roomy couldn't check everything in here, so have a look yourself first.</value>
+  </data>
+  <data name="HowBuildOutput" xml:space="preserve">
+    <value>Copy out any finished app you want to keep, close your development tools, then delete this folder in File Explorer.</value>
+  </data>
+  <data name="UndoBuildOutput" xml:space="preserve">
+    <value>Build the project again in {0}. Your code isn't in this folder, so it's safe. A finished app you didn't copy out can come out different if the code has changed since.</value>
+  </data>
+  <data name="HowDevCache" xml:space="preserve">
+    <value>Close your development tools, then delete this folder in File Explorer. The next build needs internet.</value>
+  </data>
+  <data name="UndoDevCache" xml:space="preserve">
+    <value>Usually nothing is lost: build again with internet, and {0} downloads what it needs. Packages that have since been taken offline are the exception.</value>
+  </data>
+  <data name="HowDriverDownloads" xml:space="preserve">
+    <value>Make sure no {0} update is running, then delete this folder in File Explorer. Windows may ask for admin permission. The driver you're using isn't in here.</value>
+  </data>
+  <data name="UndoDriverDownloads" xml:space="preserve">
+    <value>Nothing is lost. The {0} app downloads it again, or you can get the driver from the {0} website.</value>
+  </data>
+  <data name="HowProjectPackages" xml:space="preserve">
+    <value>Make sure the project has a list of its packages, such as package.json or requirements.txt, and that nothing is running from it. Then delete this folder in File Explorer.</value>
+  </data>
+  <data name="UndoProjectPackages" xml:space="preserve">
+    <value>Install the packages again in {0}. For node_modules, run &quot;npm install&quot;, or what the project uses instead. For Python, make a new virtual environment and run &quot;pip install -r requirements.txt&quot;.</value>
+  </data>
+  <data name="HowAndroidEmulator" xml:space="preserve">
+    <value>Close the emulator, then delete &quot;{0}&quot; in Android Studio's Device Manager. Don't delete the folder by hand.</value>
+  </data>
+  <data name="UndoAndroidEmulator" xml:space="preserve">
+    <value>You can make a new emulator in Device Manager, but the apps and data in the old one are gone unless it's still in the Recycle Bin.</value>
+  </data>
+  <data name="HowAndroidImages" xml:space="preserve">
+    <value>In Android Studio's SDK Manager, turn on &quot;Show Package Details&quot; and untick the system images you don't use. Keep the ones your emulators run.</value>
+  </data>
+  <data name="UndoAndroidImages" xml:space="preserve">
+    <value>Download the same version again in SDK Manager. Emulators that use it won't start until then.</value>
+  </data>
+  <data name="HowAiModels" xml:space="preserve">
+    <value>Remove single models in {0} itself. For Ollama, &quot;ollama list&quot; shows them, and &quot;ollama rm&quot; with a name removes one.</value>
+  </data>
+  <data name="UndoAiModels" xml:space="preserve">
+    <value>Download the model again in {0}. A model you trained or changed yourself can't be downloaded: restore it from the Recycle Bin or a backup.</value>
+  </data>
+  <data name="HowSteamGame" xml:space="preserve">
+    <value>In Steam, right-click the game, then choose Manage and Uninstall. To keep it on another drive, choose Properties, Installed Files, Move install folder.</value>
+  </data>
+  <data name="UndoSteamGame" xml:space="preserve">
+    <value>Install it again in Steam. Many games keep saves in Steam Cloud, but not all of them do.</value>
+  </data>
+  <data name="HowUnknownGame" xml:space="preserve">
+    <value>Look for it in Windows Settings under Installed apps, or for an uninstaller in its folder. Only delete the folder by hand if there's neither.</value>
+  </data>
+  <data name="UndoUnknownGame" xml:space="preserve">
+    <value>Restore it from the Recycle Bin, or install it again from where you got it. Saved games inside the folder would be gone.</value>
+  </data>
+  <data name="HowPhoneBackup" xml:space="preserve">
+    <value>Make a new backup first, then delete the old ones in Apple Devices or iTunes.</value>
+  </data>
+  <data name="UndoPhoneBackup" xml:space="preserve">
+    <value>Restore it from the Recycle Bin. If it's gone, back up your phone again right away: only what's still on the phone can be saved.</value>
+  </data>
+  <data name="HowDownloads" xml:space="preserve">
+    <value>Open the folder, sort it by size, and delete only what you recognise and no longer need. Don't delete all of it at once.</value>
+  </data>
+  <data name="UndoDownloads" xml:space="preserve">
+    <value>Restore it from the Recycle Bin. Things from websites can often be downloaded again, but files people sent you may not be.</value>
+  </data>
+  <data name="HowHibernationFile" xml:space="preserve">
+    <value>Don't delete it by hand. Turn hibernation off in Roomy's Cleanup tab, and Windows removes the file itself.</value>
+  </data>
+  <data name="UndoHibernationFile" xml:space="preserve">
+    <value>Turn hibernation back on: open Terminal as admin and run &quot;powercfg /hibernate on&quot;.</value>
+  </data>
+  <data name="HowLinuxDisk" xml:space="preserve">
+    <value>Leave the file alone. Delete what you don't need inside {0}, or uninstall {0} if you don't use it at all, after copying out your files.</value>
+  </data>
+  <data name="UndoLinuxDisk" xml:space="preserve">
+    <value>Restore it from the Recycle Bin before you start {0} again. Without that or a backup, everything in it is gone.</value>
+  </data>
+  <data name="HowDockerDisk" xml:space="preserve">
+    <value>Leave the file alone. Remove images, containers and volumes you don't use in Docker Desktop.</value>
+  </data>
+  <data name="UndoDockerDisk" xml:space="preserve">
+    <value>Close Docker and restore the file from the Recycle Bin. Otherwise images can be downloaded again, but the data in your volumes is gone.</value>
+  </data>
+  <data name="HowPageFile" xml:space="preserve">
+    <value>Leave it alone. Close heavy apps and restart your PC, and Windows makes it smaller when it can.</value>
+  </data>
+  <data name="UndoPageFile" xml:space="preserve">
+    <value>Restart your PC. Windows makes a new one.</value>
+  </data>
+  <data name="HowInstallerFiles" xml:space="preserve">
+    <value>Leave it alone. Uninstall apps you don't use in Windows Settings, and their files here usually go too.</value>
+  </data>
+  <data name="UndoInstallerFiles" xml:space="preserve">
+    <value>Restore them from the Recycle Bin. Otherwise, download the affected app and install it again over the old one.</value>
+  </data>
+  <data name="HowWindowsComponents" xml:space="preserve">
+    <value>Leave it alone. Restart Roomy as admin to clean Windows Update leftovers, or use Windows' own Disk Cleanup.</value>
+  </data>
+  <data name="UndoWindowsComponents" xml:space="preserve">
+    <value>Open Terminal as admin and run &quot;DISM /Online /Cleanup-Image /RestoreHealth&quot;, then &quot;sfc /scannow&quot;. If Windows doesn't start, use its recovery options.</value>
+  </data>
 </root>

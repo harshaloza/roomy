@@ -909,4 +909,166 @@ public static class S
 
     /// <summary>Windows' own parts and updates. It looks bigger than it is, because many files are counted twice. Never delete it by hand.</summary>
     public static string WhyWindowsComponents => Loc.Get("WhyWindowsComponents");
+
+    /// <summary>How to clean a whole drive safely</summary>
+    public static string CheckGuideTitle => Loc.Get("CheckGuideTitle");
+
+    /// <summary>1. Start with the Cleanup tab. It takes care of temporary files and caches.</summary>
+    public static string CheckGuide1 => Loc.Get("CheckGuide1");
+
+    /// <summary>2. Then go through COMES BACK in this list. Open each one with the arrow, and deal with every warning before you delete it.</summary>
+    public static string CheckGuide2 => Loc.Get("CheckGuide2");
+
+    /// <summary>3. Decide on YOUR CALL. One game or emulator you no longer use can free more than everything else together.</summary>
+    public static string CheckGuide3 => Loc.Get("CheckGuide3");
+
+    /// <summary>4. Leave KEEP alone. Windows, Linux or your apps stop working without it.</summary>
+    public static string CheckGuide4 => Loc.Get("CheckGuide4");
+
+    /// <summary>5. Delete in File Explorer, so things go to the Recycle Bin. Use your PC for a day or two, then empty the bin: the space only comes back then.</summary>
+    public static string CheckGuide5 => Loc.Get("CheckGuide5");
+
+    /// <summary>Deleted the wrong thing?</summary>
+    public static string CheckMistakeTitle => Loc.Get("CheckMistakeTitle");
+
+    /// <summary>Don't empty the Recycle Bin. Open it, right-click the item and choose Restore. If Windows says something is too big for the bin, it will be deleted for good, so only agree if you're sure. Shift+Delete skips the bin too.</summary>
+    public static string CheckMistake => Loc.Get("CheckMistake");
+
+    /// <summary>What Roomy checked</summary>
+    public static string FactsTitle => Loc.Get("FactsTitle");
+
+    /// <summary>What to do</summary>
+    public static string HowTitle => Loc.Get("HowTitle");
+
+    /// <summary>If you deleted it by mistake</summary>
+    public static string UndoTitle => Loc.Get("UndoTitle");
+
+    /// <summary>Checking…</summary>
+    public static string FactChecking => Loc.Get("FactChecking");
+
+    /// <summary>Signing keys are inside: {0}. Copy them somewhere safe first, because nobody can make the same key again.</summary>
+    public static string FactKeys => Loc.Get("FactKeys");
+
+    /// <summary>Finished apps are inside: {0}. Copy out the ones you want to keep.</summary>
+    public static string FactFinished => Loc.Get("FactFinished");
+
+    /// <summary>Running now: {0}. Close it first if it's working with this folder.</summary>
+    public static string FactRunning => Loc.Get("FactRunning");
+
+    /// <summary>No program that uses it was found running.</summary>
+    public static string FactNotRunning => Loc.Get("FactNotRunning");
+
+    /// <summary>Something in it changed in the last day, so it may still be in use.</summary>
+    public static string FactChangedToday => Loc.Get("FactChangedToday");
+
+    /// <summary>Last changed {0}.</summary>
+    public static string FactChanged => Loc.Get("FactChanged");
+
+    /// <summary>It has its own uninstaller: {0}. Use that instead of deleting the folder.</summary>
+    public static string FactUninstaller => Loc.Get("FactUninstaller");
+
+    /// <summary>Roomy couldn't check everything in here, so have a look yourself first.</summary>
+    public static string FactPartly => Loc.Get("FactPartly");
+
+    /// <summary>Copy out any finished app you want to keep, close your development tools, then delete this folder in File Explorer.</summary>
+    public static string HowBuildOutput => Loc.Get("HowBuildOutput");
+
+    /// <summary>Build the project again in {0}. Your code isn't in this folder, so it's safe. A finished app you didn't copy out can come out different if the code has changed since.</summary>
+    public static string UndoBuildOutput => Loc.Get("UndoBuildOutput");
+
+    /// <summary>Close your development tools, then delete this folder in File Explorer. The next build needs internet.</summary>
+    public static string HowDevCache => Loc.Get("HowDevCache");
+
+    /// <summary>Usually nothing is lost: build again with internet, and {0} downloads what it needs. Packages that have since been taken offline are the exception.</summary>
+    public static string UndoDevCache => Loc.Get("UndoDevCache");
+
+    /// <summary>Make sure no {0} update is running, then delete this folder in File Explorer. Windows may ask for admin permission. The driver you're using isn't in here.</summary>
+    public static string HowDriverDownloads => Loc.Get("HowDriverDownloads");
+
+    /// <summary>Nothing is lost. The {0} app downloads it again, or you can get the driver from the {0} website.</summary>
+    public static string UndoDriverDownloads => Loc.Get("UndoDriverDownloads");
+
+    /// <summary>Make sure the project has a list of its packages, such as package.json or requirements.txt, and that nothing is running from it. Then delete this folder in File Explorer.</summary>
+    public static string HowProjectPackages => Loc.Get("HowProjectPackages");
+
+    /// <summary>Install the packages again in {0}. For node_modules, run "npm install", or what the project uses instead. For Python, make a new virtual environment and run "pip install -r requirements.txt".</summary>
+    public static string UndoProjectPackages => Loc.Get("UndoProjectPackages");
+
+    /// <summary>Close the emulator, then delete "{0}" in Android Studio's Device Manager. Don't delete the folder by hand.</summary>
+    public static string HowAndroidEmulator => Loc.Get("HowAndroidEmulator");
+
+    /// <summary>You can make a new emulator in Device Manager, but the apps and data in the old one are gone unless it's still in the Recycle Bin.</summary>
+    public static string UndoAndroidEmulator => Loc.Get("UndoAndroidEmulator");
+
+    /// <summary>In Android Studio's SDK Manager, turn on "Show Package Details" and untick the system images you don't use. Keep the ones your emulators run.</summary>
+    public static string HowAndroidImages => Loc.Get("HowAndroidImages");
+
+    /// <summary>Download the same version again in SDK Manager. Emulators that use it won't start until then.</summary>
+    public static string UndoAndroidImages => Loc.Get("UndoAndroidImages");
+
+    /// <summary>Remove single models in {0} itself. For Ollama, "ollama list" shows them, and "ollama rm" with a name removes one.</summary>
+    public static string HowAiModels => Loc.Get("HowAiModels");
+
+    /// <summary>Download the model again in {0}. A model you trained or changed yourself can't be downloaded: restore it from the Recycle Bin or a backup.</summary>
+    public static string UndoAiModels => Loc.Get("UndoAiModels");
+
+    /// <summary>In Steam, right-click the game, then choose Manage and Uninstall. To keep it on another drive, choose Properties, Installed Files, Move install folder.</summary>
+    public static string HowSteamGame => Loc.Get("HowSteamGame");
+
+    /// <summary>Install it again in Steam. Many games keep saves in Steam Cloud, but not all of them do.</summary>
+    public static string UndoSteamGame => Loc.Get("UndoSteamGame");
+
+    /// <summary>Look for it in Windows Settings under Installed apps, or for an uninstaller in its folder. Only delete the folder by hand if there's neither.</summary>
+    public static string HowUnknownGame => Loc.Get("HowUnknownGame");
+
+    /// <summary>Restore it from the Recycle Bin, or install it again from where you got it. Saved games inside the folder would be gone.</summary>
+    public static string UndoUnknownGame => Loc.Get("UndoUnknownGame");
+
+    /// <summary>Make a new backup first, then delete the old ones in Apple Devices or iTunes.</summary>
+    public static string HowPhoneBackup => Loc.Get("HowPhoneBackup");
+
+    /// <summary>Restore it from the Recycle Bin. If it's gone, back up your phone again right away: only what's still on the phone can be saved.</summary>
+    public static string UndoPhoneBackup => Loc.Get("UndoPhoneBackup");
+
+    /// <summary>Open the folder, sort it by size, and delete only what you recognise and no longer need. Don't delete all of it at once.</summary>
+    public static string HowDownloads => Loc.Get("HowDownloads");
+
+    /// <summary>Restore it from the Recycle Bin. Things from websites can often be downloaded again, but files people sent you may not be.</summary>
+    public static string UndoDownloads => Loc.Get("UndoDownloads");
+
+    /// <summary>Don't delete it by hand. Turn hibernation off in Roomy's Cleanup tab, and Windows removes the file itself.</summary>
+    public static string HowHibernationFile => Loc.Get("HowHibernationFile");
+
+    /// <summary>Turn hibernation back on: open Terminal as admin and run "powercfg /hibernate on".</summary>
+    public static string UndoHibernationFile => Loc.Get("UndoHibernationFile");
+
+    /// <summary>Leave the file alone. Delete what you don't need inside {0}, or uninstall {0} if you don't use it at all, after copying out your files.</summary>
+    public static string HowLinuxDisk => Loc.Get("HowLinuxDisk");
+
+    /// <summary>Restore it from the Recycle Bin before you start {0} again. Without that or a backup, everything in it is gone.</summary>
+    public static string UndoLinuxDisk => Loc.Get("UndoLinuxDisk");
+
+    /// <summary>Leave the file alone. Remove images, containers and volumes you don't use in Docker Desktop.</summary>
+    public static string HowDockerDisk => Loc.Get("HowDockerDisk");
+
+    /// <summary>Close Docker and restore the file from the Recycle Bin. Otherwise images can be downloaded again, but the data in your volumes is gone.</summary>
+    public static string UndoDockerDisk => Loc.Get("UndoDockerDisk");
+
+    /// <summary>Leave it alone. Close heavy apps and restart your PC, and Windows makes it smaller when it can.</summary>
+    public static string HowPageFile => Loc.Get("HowPageFile");
+
+    /// <summary>Restart your PC. Windows makes a new one.</summary>
+    public static string UndoPageFile => Loc.Get("UndoPageFile");
+
+    /// <summary>Leave it alone. Uninstall apps you don't use in Windows Settings, and their files here usually go too.</summary>
+    public static string HowInstallerFiles => Loc.Get("HowInstallerFiles");
+
+    /// <summary>Restore them from the Recycle Bin. Otherwise, download the affected app and install it again over the old one.</summary>
+    public static string UndoInstallerFiles => Loc.Get("UndoInstallerFiles");
+
+    /// <summary>Leave it alone. Restart Roomy as admin to clean Windows Update leftovers, or use Windows' own Disk Cleanup.</summary>
+    public static string HowWindowsComponents => Loc.Get("HowWindowsComponents");
+
+    /// <summary>Open Terminal as admin and run "DISM /Online /Cleanup-Image /RestoreHealth", then "sfc /scannow". If Windows doesn't start, use its recovery options.</summary>
+    public static string UndoWindowsComponents => Loc.Get("UndoWindowsComponents");
 }

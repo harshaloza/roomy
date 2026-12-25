@@ -54,6 +54,36 @@ public sealed class FileOpsTests : IDisposable
     }
 
     [Fact]
+    public void ClaudeSessionFilesInTempAreNeverCountedOrDeleted()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+
+        var temp = Path.Combine(_root, "Temp");
+        string Old(params string[] parts)
+        {
+            var p = Path.Combine([temp, .. parts]);
+            Directory.CreateDirectory(Path.GetDirectoryName(p)!);
+            File.WriteAllBytes(p, new byte[1024]);
+            File.SetLastWriteTimeUtc(p, DateTime.UtcNow - TimeSpan.FromDays(30));
+            return p;
+        }
+        var session = Old("claude", "s", "1", "notes.txt");
+        var leftover = Old("setup", "log.txt");
+        var sameNameDeeper = Old("setup", "claude", "log.txt");
+        var emptySession = Directory.CreateDirectory(Path.Combine(temp, "claude", "s", "2")).FullName;
+        var realTemp = SafeFs.TrustedPath(temp)!;
+
+        Assert.Equal((2048L, 2), FileOps.Measure(temp, TimeSpan.FromDays(1), realTemp));
+        var r = FileOps.Delete(temp, TimeSpan.FromDays(1), realTemp);
+
+        Assert.Equal((2048L, 2, 0), (r.Freed, r.Files, r.Failed));
+        Assert.True(File.Exists(session), "a session's files must survive the cleanup");
+        Assert.True(Directory.Exists(emptySession), "a session's empty folders must survive too");
+        Assert.False(File.Exists(leftover));
+        Assert.False(File.Exists(sameNameDeeper), "only the folder directly in Temp is special");
+    }
+
+    [Fact]
     public void DeleteHonorsTheMinimumAgeInsideFolders()
     {
         if (!OperatingSystem.IsWindows()) return;

@@ -211,6 +211,14 @@ public partial class MainWindow : Window
             await Task.Delay(700);
             Snap(dir, "05b-drive-check");
 
+            _vm.SpaceMap.Findings[0].IsExpanded = true;
+            await Task.Delay(700);
+            Snap(dir, "05c-drive-check-details");
+            _vm.SpaceMap.Findings[0].IsExpanded = false;
+            _vm.SpaceMap.IsGuideOpen = true;
+            await Task.Delay(500);
+            Snap(dir, "05d-drive-check-guide");
+
             _vm.IsCleanupTab = true;
             await Task.Delay(500);
             _vm.CleanCommand.Execute(null);

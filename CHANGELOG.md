@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9-whatgrew.3 (this fork)
+
+- **Claude Code's session files are left alone.** Roomy counted them as temporary files once they were a day old, although a session can be picked up again much later. Cleanup now skips the `claude` folder in Temp completely.
+- **Drive check helps you clear things safely.** Open an item to see what Roomy checked for you (when it last changed, programs running now that may use it, finished apps and signing keys inside a build folder, a game's own uninstaller), what to do, and how to fix it if you deleted it by mistake. A short guide above the list explains how to clean a whole drive. This text is in English only for now.
+- **Drive check names the project.** Three different projects could all show up as `app\build`. The project's folder is now part of the name.
+
 ## 0.1.9-whatgrew.2 (this fork)
 
 - **Drive check.** A new tab that explains the big things on a drive in plain words and says what you can do about each: what your tools can make or download again (build output, Gradle, NuGet and Cargo downloads, old NVIDIA driver installers), what's your call (games, emulators, AI models, project packages), and what to leave alone (Linux and Docker disks, the page file, Windows' installer files). It points out game folders Steam has no record of, too. It only explains, and never deletes anything.

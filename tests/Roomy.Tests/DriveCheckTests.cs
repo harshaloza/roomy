@@ -42,6 +42,13 @@ public sealed class DriveCheckTests
         Assert.Equal((kind, Verdict.ComesBack, @"C:\" + folder), (f.Kind, f.Verdict, f.FullPath));
     }
 
+    [Theory]
+    [InlineData(@"dev\weather\app\build", @"C:\dev\weather\app\build.gradle", @"weather\app\build")]
+    [InlineData(@"dev\weather\build", @"C:\dev\weather\build.gradle", @"weather\build")]
+    [InlineData(@"app\build", @"C:\app\build.gradle", @"app\build")]
+    public void TheTitleSaysWhichProjectItIs(string folder, string proof, string title) =>
+        Assert.Equal(title, Assert.Single(Check(Drive((folder, Big)), [proof])).Title);
+
     /// <summary>They can be installed again, but something that runs from the folder stops working until then.</summary>
     [Theory]
     [InlineData(@"dev\app\node_modules", @"C:\dev\app\package.json")]
@@ -126,6 +133,7 @@ public sealed class DriveCheckTests
     public void EveryKindHasAnExplanation()
     {
         foreach (var kind in Enum.GetValues<FindingKind>())
-            Assert.NotEqual("Why" + kind, Loc.Get("Why" + kind));
+            foreach (var part in new[] { "Why", "How", "Undo" })
+                Assert.NotEqual(part + kind, Loc.Get(part + kind));
     }
 }

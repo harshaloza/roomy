@@ -139,8 +139,13 @@ public sealed class DriveCheck(
             ".venv" or "venv" when fileExists(Path.Combine(node.FullPath, "pyvenv.cfg")) => FindingKind.ProjectPackages,
             _ => null,
         };
-        return kind is { } k ? new(k, $@"{parent.Name}\{node.Name}", node.FullPath, node.Size, parent.FullPath, node) : null;
+        return kind is { } k ? new(k, $@"{ProjectName(parent)}\{node.Name}", node.FullPath, node.Size, parent.FullPath, node) : null;
     }
+
+    /// <summary>Half of all projects keep their code in a folder called "app", so that name alone tells you nothing.</summary>
+    static string ProjectName(SpaceNode folder) =>
+        folder.Name.ToLowerInvariant() is "app" or "src" or "android" or "web" or "website" or "client" or "server" or "frontend" or "backend"
+        && folder.Parent is { Parent: not null } project ? $@"{project.Name}\{folder.Name}" : folder.Name;
 
     void Games(SpaceNode steamapps, List<Finding> found)
     {

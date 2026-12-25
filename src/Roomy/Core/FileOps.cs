@@ -23,11 +23,27 @@ public static class FileOps
     static bool IsRuntimeCache(ref FileSystemEntry x) =>
         x.IsDirectory && x.FileName.Equals(".net", StringComparison.OrdinalIgnoreCase);
 
+    static readonly string UserTemp = SafeFs.TrustedPath(Env.Temp) ?? Norm(Env.Temp);
+
+    /// <summary>
+    /// Claude Code keeps the working files of its sessions in a "claude" folder in Temp. A session can be picked up
+    /// again days later, so a file's age doesn't say whether it's still needed, and cleanup never goes inside.
+    /// </summary>
+    static bool IsClaudeSessions(ref FileSystemEntry x, string temp) =>
+        x.IsDirectory && x.FileName.Equals("claude", StringComparison.OrdinalIgnoreCase)
+        && x.Directory.TrimEnd('\\').Equals(temp, StringComparison.OrdinalIgnoreCase);
+
+    static bool IsOffLimits(ref FileSystemEntry x, string temp) => IsRuntimeCache(ref x) || IsClaudeSessions(ref x, temp);
+
     static DateTime Cutoff(TimeSpan? minAge) => minAge is { } a ? DateTime.UtcNow - a : DateTime.MaxValue;
 
     public static bool Exists(string p) => File.Exists(p) || Directory.Exists(p);
 
-    public static (long Bytes, int Files) Measure(string path, TimeSpan? minAge, CancellationToken ct = default)
+    public static (long Bytes, int Files) Measure(string path, TimeSpan? minAge, CancellationToken ct = default) =>
+        Measure(path, minAge, UserTemp, ct);
+
+    /// <param name="temp">The user's Temp folder. Only tests pass another one.</param>
+    internal static (long Bytes, int Files) Measure(string path, TimeSpan? minAge, string temp, CancellationToken ct = default)
     {
         long bytes = 0;
         int files = 0;
@@ -47,7 +63,7 @@ public static class FileOps
                 (ref FileSystemEntry x) => (x.Length, x.LastWriteTimeUtc.UtcDateTime), Deep())
             {
                 ShouldIncludePredicate = (ref FileSystemEntry x) => !x.IsDirectory,
-                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsRuntimeCache(ref x),
+                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsOffLimits(ref x, temp),
             };
             foreach (var (len, mod) in e)
             {
@@ -67,7 +83,11 @@ public static class FileOps
     /// Nothing is reached through a junction or symlink, wherever it sits in the path, and every delete
     /// is checked against the file's real location.
     /// </summary>
-    public static DeleteResult Delete(string path, TimeSpan? minAge, CancellationToken ct = default)
+    public static DeleteResult Delete(string path, TimeSpan? minAge, CancellationToken ct = default) =>
+        Delete(path, minAge, UserTemp, ct);
+
+    /// <param name="temp">The user's Temp folder. Only tests pass another one.</param>
+    internal static DeleteResult Delete(string path, TimeSpan? minAge, string temp, CancellationToken ct = default)
     {
         var cutoff = Cutoff(minAge);
         if (SafeFs.TrustedPath(path) is not { } root) return default;
@@ -91,7 +111,7 @@ public static class FileOps
                 (ref FileSystemEntry x) => (x.ToFullPath(), x.Length, x.LastWriteTimeUtc.UtcDateTime), Deep())
             {
                 ShouldIncludePredicate = (ref FileSystemEntry x) => !x.IsDirectory,
-                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsRuntimeCache(ref x),
+                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsOffLimits(ref x, temp),
             }.ToList();
         }
         catch { return default; }
@@ -111,8 +131,8 @@ public static class FileOps
         {
             var dirs = new FileSystemEnumerable<string>(root, (ref FileSystemEntry x) => x.ToFullPath(), Deep())
             {
-                ShouldIncludePredicate = (ref FileSystemEntry x) => x.IsDirectory && !IsRuntimeCache(ref x),
-                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsRuntimeCache(ref x),
+                ShouldIncludePredicate = (ref FileSystemEntry x) => x.IsDirectory && !IsOffLimits(ref x, temp),
+                ShouldRecursePredicate = (ref FileSystemEntry x) => !IsOffLimits(ref x, temp),
             }.ToList();
             foreach (var d in dirs.OrderByDescending(d => d.Count(ch => ch == '\\')))
             {

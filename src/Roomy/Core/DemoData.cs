@@ -134,6 +134,13 @@ public static class DemoData
                     new("2", "Old Kingdoms", Gb(12.6), DateTime.Now.AddMonths(-7), Path.Combine(library, "steamapps", "common", "Old Kingdoms"))],
         path => path.EndsWith("docker_data.vhdx", StringComparison.Ordinal) ? (true, "Docker") : null);
 
+    /// <summary>What a closer look finds on the made-up drive.</summary>
+    public static Facts Look(Finding f) => f.Kind switch
+    {
+        FindingKind.BuildOutput => new(DateTime.Now.AddDays(-18), ["weather-app.apk"], [], ["java"], null, true),
+        _ => new(DateTime.Now.AddDays(-25), [], [], [], null, true),
+    };
+
     const double RootFilesGb = 12.0; // pagefile.sys, hiberfil.sys…
 
     public static SpaceNode SpaceTree() => Build(Tree, null, @"C:\");

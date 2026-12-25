@@ -45,7 +45,7 @@ Most cleaners stick to temp files and the Recycle Bin, and Windows' own tools mi
 | ♻️ | Windows Update leftovers, Delivery Optimization, Windows temp (needs admin) | ✅ Safe |
 | 🧩 | App caches: Discord, Spotify, VS Code, Slack, Teams, npm, pip, Yarn, NuGet, and game launchers (Steam, Epic, Battle.net, EA app, Ubisoft Connect, Riot Client, GOG Galaxy) | ✅ Safe |
 | 🌐 | Browser caches: Chrome, Edge, Brave, Vivaldi, Firefox, Opera | ✅ Safe |
-| 🕒 | Temp files (older than a day), crash dumps, error reports, Recycle Bin | ✅ Safe |
+| 🕒 | Temp files (older than a day, never Claude Code's session files), crash dumps, error reports, Recycle Bin | ✅ Safe |
 | 🎨 | GPU shader caches (NVIDIA, AMD, Intel, DirectX, Steam) | Safe, unticked |
 | 📦 | Old installers & big untouched downloads | Your call |
 | 🎮 | Steam games you haven't played in 2+ months (uninstalls through Steam) | Your call |
@@ -53,7 +53,7 @@ Most cleaners stick to temp files and the Recycle Bin, and Windows' own tools mi
 | 🗂️ | Leftover AppData folders from apps you've uninstalled (50 MB+, untouched for 3+ months) | Your call |
 | 💤 | The hidden hibernation file, often 6–16 GB (turns hibernation off through Windows, and back on from Settings) | Your call |
 
-Plus a **Space map** that lets you click down through any drive folder by folder, see the biggest files on your PC, and find out **what grew** since an earlier scan. And a **Drive check** that explains the big things on a drive in plain words: what can be made or downloaded again, what is your call, and what to leave alone.
+Plus a **Space map** that lets you click down through any drive folder by folder, see the biggest files on your PC, and find out **what grew** since an earlier scan. And a **Drive check** that explains the big things on a drive in plain words: what can be made or downloaded again, what is your call, and what to leave alone. Open an item to see what Roomy checked for you, how to clear it safely, and what to do if you deleted it by mistake.
 
 ## Background checks
 
