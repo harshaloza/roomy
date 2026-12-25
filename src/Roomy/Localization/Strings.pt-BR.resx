@@ -835,4 +835,76 @@
   <data name="ShowInMap" xml:space="preserve">
     <value>Mostrar no mapa</value>
   </data>
+  <data name="TabDriveCheck" xml:space="preserve">
+    <value>Análise do disco</value>
+  </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>O que ocupa espaço e o que você pode fazer</value>
+  </data>
+  <data name="CheckSummary" xml:space="preserve">
+    <value>Cerca de {0} aqui pode ser criado ou baixado de novo, então é o espaço mais fácil de recuperar. Aqui o Roomy só explica e não apaga nada.</value>
+  </data>
+  <data name="CheckSummaryNone" xml:space="preserve">
+    <value>Nada grande aqui pode ser simplesmente criado ou baixado de novo. Aqui o Roomy só explica e não apaga nada.</value>
+  </data>
+  <data name="CheckNothing" xml:space="preserve">
+    <value>O Roomy não reconheceu nada grande neste disco. O Mapa do espaço mostra para onde o espaço foi.</value>
+  </data>
+  <data name="BadgeComesBack" xml:space="preserve">
+    <value>VOLTA SOZINHO</value>
+  </data>
+  <data name="BadgeKeep" xml:space="preserve">
+    <value>MANTENHA</value>
+  </data>
+  <data name="WhyBuildOutput" xml:space="preserve">
+    <value>Criado pelas ferramentas de desenvolvimento a partir do código em {0}. A próxima compilação cria tudo de novo, só que mais devagar. Se houver um app pronto ali, copie-o antes.</value>
+  </data>
+  <data name="WhyProjectPackages" xml:space="preserve">
+    <value>Pacotes baixados para o projeto em {0}. O gerenciador de pacotes pode instalá-los de novo com internet, mas até lá tudo o que roda desta pasta para de funcionar.</value>
+  </data>
+  <data name="WhyDevCache" xml:space="preserve">
+    <value>Downloads que o {0} guarda para compilar mais rápido. Ele baixa de novo quando um projeto precisa. Feche as ferramentas de desenvolvimento antes de limpar.</value>
+  </data>
+  <data name="WhyDriverDownloads" xml:space="preserve">
+    <value>Instaladores de drivers e atualizações da {0}, muitas vezes já instalados ou substituídos. O app baixa de novo o que precisar.</value>
+  </data>
+  <data name="WhyAndroidEmulator" xml:space="preserve">
+    <value>O emulador Android &quot;{0}&quot;, com os apps e dados dentro dele. Se não precisar, exclua-o no Device Manager do Android Studio.</value>
+  </data>
+  <data name="WhyAndroidImages" xml:space="preserve">
+    <value>Versões do Android para o emulador. Remova as que não usa no SDK Manager do Android Studio.</value>
+  </data>
+  <data name="WhyAiModels" xml:space="preserve">
+    <value>Modelos de IA baixados para o {0}. Remova os que não usa no próprio app. Baixá-los de novo pode demorar.</value>
+  </data>
+  <data name="WhySteamGame" xml:space="preserve">
+    <value>Se não joga mais, desinstale no Steam. O Steam também pode movê-lo para outro disco.</value>
+  </data>
+  <data name="WhyUnknownGame" xml:space="preserve">
+    <value>O Steam não tem registro deste jogo nesta biblioteca. Pode ser uma sobra ou ter vindo de outro instalador: procure um desinstalador na pasta antes de excluir.</value>
+  </data>
+  <data name="WhyPhoneBackup" xml:space="preserve">
+    <value>Backups de um iPhone ou iPad. Só remova se tiver certeza de que há um backup mais novo.</value>
+  </data>
+  <data name="WhyDownloads" xml:space="preserve">
+    <value>Arquivos que você mesmo baixou. Procure instaladores, vídeos e arquivos compactados antigos.</value>
+  </data>
+  <data name="WhyHibernationFile" xml:space="preserve">
+    <value>O Windows salva aqui os apps abertos quando o PC hiberna. Se não usa isso, desative em Limpeza. Não exclua o arquivo.</value>
+  </data>
+  <data name="WhyLinuxDisk" xml:space="preserve">
+    <value>Tudo do seu {0} (WSL) está neste único arquivo, então nunca o exclua. Limpe dentro do Linux ou mova-o para outro disco.</value>
+  </data>
+  <data name="WhyDockerDisk" xml:space="preserve">
+    <value>Todas as imagens, contêineres e volumes do Docker estão neste único arquivo, então nunca o exclua. Remova o que não usa no próprio Docker.</value>
+  </data>
+  <data name="WhyPageFile" xml:space="preserve">
+    <value>O Windows usa este arquivo quando falta memória, então ele cresce com vários apps pesados abertos. Feche-os e o Windows poderá reduzi-lo.</value>
+  </data>
+  <data name="WhyInstallerFiles" xml:space="preserve">
+    <value>O Windows precisa destes arquivos para atualizar, reparar ou remover seus apps. Excluí-los quebra isso.</value>
+  </data>
+  <data name="WhyWindowsComponents" xml:space="preserve">
+    <value>Componentes e atualizações do próprio Windows. Parece maior do que é, porque muitos arquivos são contados duas vezes. Nunca exclua manualmente.</value>
+  </data>
 </root>

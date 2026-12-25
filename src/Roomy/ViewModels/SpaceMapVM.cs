@@ -70,6 +70,12 @@ public sealed class SpaceMapVM : ObservableObject
     public ObservableCollection<BigFileVM> BigFiles { get; } = [];
     public ObservableCollection<GrowthVM> Grew { get; } = [];
 
+    /// <summary>The drive check: what the big things on this drive are, and what to do about them.</summary>
+    public ObservableCollection<FindingVM> Findings { get; } = [];
+
+    string _checkSummary = "";
+    public string CheckSummary { get => _checkSummary; private set => Set(ref _checkSummary, value); }
+
     string _grewText = "";
     /// <summary>One line above the list: the total change since the earlier scan, or why there's nothing to compare yet.</summary>
     public string GrewText { get => _grewText; private set => Set(ref _grewText, value); }
@@ -136,6 +142,7 @@ public sealed class SpaceMapVM : ObservableObject
             IReadOnlyList<BigFile> big;
             SpaceNode root;
             GrowthReport? growth;
+            IReadOnlyList<Finding> findings;
             if (_main.IsDemo)
             {
                 for (int i = 1; i <= 12; i++)
@@ -146,6 +153,7 @@ public sealed class SpaceMapVM : ObservableObject
                 root = DemoData.SpaceTree();
                 big = DemoData.BigFiles();
                 growth = SpaceGrowth.Compare(root, DemoData.RootFiles, DemoData.EarlierScan());
+                findings = DemoData.Check().Inspect(root, DemoData.RootFiles, big);
             }
             else
             {
@@ -157,6 +165,7 @@ public sealed class SpaceMapVM : ObservableObject
                 finally { timer.Stop(); }
                 big = scanner.BigFiles;
                 growth = await Task.Run(() => CompareAndRemember(root, scanner.RootFiles, drive));
+                findings = await Task.Run(() => DriveCheck.Default.Inspect(root, scanner.RootFiles, big));
             }
 
             root.Name = drive.Title;
@@ -166,6 +175,7 @@ public sealed class SpaceMapVM : ObservableObject
             BigFiles.Clear();
             foreach (var b in big) BigFiles.Add(new BigFileVM(b));
             ShowGrowth(growth);
+            ShowFindings(findings);
             Navigate(root);
             HasData = true;
         }
@@ -207,6 +217,15 @@ public sealed class SpaceMapVM : ObservableObject
         var total = (growth.Total < 0 ? "−" : growth.Total > 0 ? "+" : "") + Format.Bytes(Math.Abs(growth.Total));
         GrewText = Loc.Format("GrewSince", total, Format.Ago(growth.Since.LocalDateTime));
         if (growth.Items.Count == 0) GrewText += " " + Loc.Format("GrewNothing", Format.Bytes(SpaceGrowth.MinGrowth));
+    }
+
+    void ShowFindings(IReadOnlyList<Finding> findings)
+    {
+        Findings.Clear();
+        foreach (var f in findings) Findings.Add(new FindingVM(f, node => { Navigate(node); _main.IsSpaceTab = true; }));
+        var back = findings.Where(f => f.Verdict == Verdict.ComesBack).Sum(f => f.Bytes);
+        CheckSummary = findings.Count == 0 ? S.CheckNothing
+            : back > 0 ? Loc.Format("CheckSummary", Format.Bytes(back)) : S.CheckSummaryNone;
     }
 
     void Navigate(SpaceNode node)

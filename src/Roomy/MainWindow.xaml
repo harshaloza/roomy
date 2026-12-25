@@ -360,6 +360,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton Style="{StaticResource SegmentTab}" GroupName="tabs" Content="{x:Static loc:S.TabCleanup}" IsChecked="{Binding IsCleanupTab}" />
                                 <RadioButton Style="{StaticResource SegmentTab}" GroupName="tabs" Content="{x:Static loc:S.TabSpaceMap}" IsChecked="{Binding IsSpaceTab}" />
+                                <RadioButton Style="{StaticResource SegmentTab}" GroupName="tabs" Content="{x:Static loc:S.TabDriveCheck}" IsChecked="{Binding IsCheckTab}" />
                             </StackPanel>
                         </Border>
                     </Grid>
@@ -570,6 +571,84 @@
                             </Border>
                         </Grid>
                     </Grid>
+
+                    <!-- drive check tab: explains the space map's scan -->
+                    <Border Grid.Row="1" Margin="40,20,40,24" Style="{StaticResource Card}" DataContext="{Binding SpaceMap}"
+                            Visibility="{Binding DataContext.IsCheckTab, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource VisIf}}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid Margin="18,16,18,8">
+                                <ItemsControl ItemsSource="{Binding Drives}" VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource DrivePill}" Content="{Binding Title}" Margin="0,0,8,0"
+                                                    Command="{Binding DataContext.SelectDriveCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Style="{StaticResource SecondaryButton}" Padding="14,7" FontSize="13" HorizontalAlignment="Right"
+                                        Content="{Binding ScanButtonText}" Command="{Binding ScanCommand}" />
+                            </Grid>
+                            <StackPanel Grid.Row="1" Margin="18,4,18,10" Visibility="{Binding HasData, Converter={StaticResource VisIf}}">
+                                <TextBlock Text="{x:Static loc:S.CheckTitle}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding CheckSummary}" FontSize="13" TextWrapping="Wrap"
+                                           Foreground="{StaticResource MutedBrush}" Margin="0,3,0,0" />
+                            </StackPanel>
+                            <Grid Grid.Row="2">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
+                                            Visibility="{Binding IsScanning, Converter={StaticResource VisIf}}">
+                                    <c:Spinner Width="56" Height="56" Thickness="5" />
+                                    <TextBlock Text="{x:Static loc:S.MappingDrive}" FontSize="17" FontWeight="SemiBold" Margin="0,18,0,4" HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding ProgressText}" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" />
+                                </StackPanel>
+                                <ScrollViewer Padding="18,0,18,10" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                              Visibility="{Binding HasData, Converter={StaticResource VisIf}}">
+                                    <ItemsControl ItemsSource="{Binding Findings}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="0,12" AutomationProperties.Name="{Binding AccessibleName}">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Margin="0,0,20,0">
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                                <Border CornerRadius="9" Padding="8,3" Margin="10,0,0,0" Background="{Binding BadgeBg}" VerticalAlignment="Center">
+                                                                    <TextBlock Text="{Binding BadgeText}" FontSize="10" FontWeight="Bold" Foreground="{Binding BadgeFg}" />
+                                                                </Border>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{Binding Why}" FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                                            <TextBlock Text="{Binding Path}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
+                                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" Margin="0,4,0,0" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" MinWidth="72">
+                                                            <Button Style="{StaticResource IconButton}" Content="&#xE8A7;" ToolTip="{x:Static loc:S.ShowInExplorer}" Command="{Binding RevealCommand}" />
+                                                            <Button Style="{StaticResource IconButton}" Content="&#xE707;" ToolTip="{x:Static loc:S.ShowInMap}" Command="{Binding ShowInMapCommand}"
+                                                                    Visibility="{Binding CanShowInMap, Converter={StaticResource VisIf}}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </Grid>
+                        </Grid>
+                    </Border>
 
                     <!-- bottom bar -->
                     <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0"

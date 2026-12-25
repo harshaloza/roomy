@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9-whatgrew.2 (this fork)
+
+- **Drive check.** A new tab that explains the big things on a drive in plain words and says what you can do about each: what your tools can make or download again (build output, Gradle, NuGet and Cargo downloads, old NVIDIA driver installers), what's your call (games, emulators, AI models, project packages), and what to leave alone (Linux and Docker disks, the page file, Windows' installer files). It points out game folders Steam has no record of, too. It only explains, and never deletes anything.
+
 ## 0.1.9-whatgrew.1 (this fork)
 
 - **What grew.** The Space map now shows what got bigger since an earlier scan, so you can see why a drive filled up again: a new game, an app's folder, a cache that came back or Windows' page file. Roomy keeps up to 12 earlier scans per drive (folder names and sizes only) in `%LOCALAPPDATA%\Roomy`. They never leave your PC.

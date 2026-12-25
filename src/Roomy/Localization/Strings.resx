@@ -835,4 +835,76 @@
   <data name="ShowInMap" xml:space="preserve">
     <value>Show in the map</value>
   </data>
+  <data name="TabDriveCheck" xml:space="preserve">
+    <value>Drive check</value>
+  </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>What's taking the space, and what you can do about it</value>
+  </data>
+  <data name="CheckSummary" xml:space="preserve">
+    <value>About {0} here can be made or downloaded again, so it's the easiest space to get back. Roomy only explains here and doesn't delete anything.</value>
+  </data>
+  <data name="CheckSummaryNone" xml:space="preserve">
+    <value>Nothing big here can simply be made or downloaded again. Roomy only explains here and doesn't delete anything.</value>
+  </data>
+  <data name="CheckNothing" xml:space="preserve">
+    <value>Roomy doesn't recognize anything big on this drive. The Space map shows where the space went.</value>
+  </data>
+  <data name="BadgeComesBack" xml:space="preserve">
+    <value>COMES BACK</value>
+  </data>
+  <data name="BadgeKeep" xml:space="preserve">
+    <value>KEEP</value>
+  </data>
+  <data name="WhyBuildOutput" xml:space="preserve">
+    <value>Made by your development tools from the code in {0}. The next build makes it again, only slower. If a finished app is in there, copy it out first.</value>
+  </data>
+  <data name="WhyProjectPackages" xml:space="preserve">
+    <value>Packages downloaded for the project in {0}. Your package manager can install them again with internet, but anything that runs from this folder stops working until then.</value>
+  </data>
+  <data name="WhyDevCache" xml:space="preserve">
+    <value>Downloads {0} keeps so builds are faster. It downloads them again when a project needs them. Close your development tools before clearing it.</value>
+  </data>
+  <data name="WhyDriverDownloads" xml:space="preserve">
+    <value>Installers for {0} drivers and updates, often including ones already installed or replaced. The app downloads what it needs again.</value>
+  </data>
+  <data name="WhyAndroidEmulator" xml:space="preserve">
+    <value>The Android emulator &quot;{0}&quot;, with the apps and data inside it. If you don't need it, delete it in Android Studio's Device Manager.</value>
+  </data>
+  <data name="WhyAndroidImages" xml:space="preserve">
+    <value>Android versions for the emulator. Remove the ones you don't use in Android Studio's SDK Manager.</value>
+  </data>
+  <data name="WhyAiModels" xml:space="preserve">
+    <value>AI models downloaded for {0}. Remove the ones you don't use in the app itself. Downloading them again can take a while.</value>
+  </data>
+  <data name="WhySteamGame" xml:space="preserve">
+    <value>If you're done with it, uninstall it in Steam. Steam can also move it to another drive.</value>
+  </data>
+  <data name="WhyUnknownGame" xml:space="preserve">
+    <value>Steam has no record of this game in this library. It may be left over, or come from another installer: look for an uninstaller in the folder before you delete it.</value>
+  </data>
+  <data name="WhyPhoneBackup" xml:space="preserve">
+    <value>Backups of an iPhone or iPad. Only remove one if you're sure you have a newer backup.</value>
+  </data>
+  <data name="WhyDownloads" xml:space="preserve">
+    <value>Files you downloaded yourself. Look through them for old installers, videos and archives.</value>
+  </data>
+  <data name="WhyHibernationFile" xml:space="preserve">
+    <value>Windows saves your open apps here when the PC hibernates. If you don't use that, turn it off under Cleanup. Don't delete the file.</value>
+  </data>
+  <data name="WhyLinuxDisk" xml:space="preserve">
+    <value>Everything in your {0} (WSL) is inside this one file, so never delete it. Clean up inside Linux, or move it to another drive.</value>
+  </data>
+  <data name="WhyDockerDisk" xml:space="preserve">
+    <value>All your Docker images, containers and volumes are inside this one file, so never delete it. Remove what you don't use in Docker itself.</value>
+  </data>
+  <data name="WhyPageFile" xml:space="preserve">
+    <value>Windows uses this when memory runs short, so it grows when heavy apps run together. Closing them lets Windows shrink it again.</value>
+  </data>
+  <data name="WhyInstallerFiles" xml:space="preserve">
+    <value>Windows needs these files to update, repair or remove your apps. Deleting them breaks that.</value>
+  </data>
+  <data name="WhyWindowsComponents" xml:space="preserve">
+    <value>Windows' own parts and updates. It looks bigger than it is, because many files are counted twice. Never delete it by hand.</value>
+  </data>
 </root>

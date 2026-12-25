@@ -105,18 +105,18 @@ public static class DemoData
         new N("Users", 88.6,
             new N("you", 88.1,
                 new N("AppData", 37.9,
-                    new N("Local", 29.0, new N("Temp", 4.6), new N("npm-cache", 2.3), new N("Google", 3.1), new N("Packages", 6.4), new N("Microsoft", 5.2), new N("Docker", 6.8)),
+                    new N("Local", 29.0, new N("Temp", 4.6), new N("npm-cache", 2.3, new N("_cacache", 2.1)), new N("Google", 3.1), new N("Packages", 6.4), new N("Microsoft", 5.2), new N("Docker", 6.8)),
                     new N("Roaming", 8.2, new N("discord", 1.6), new N("Code", 1.9), new N("Spotify", 3.1)),
                     new N("LocalLow", 0.7)),
                 new N("Downloads", 22.7),
                 new N("Videos", 14.2),
-                new N("Documents", 6.3),
+                new N("Documents", 6.3, new N("weather-app", 4.4, new N("build", 3.2))),
                 new N("Pictures", 4.1),
                 new N("Desktop", 1.9),
                 new N("OneDrive", 0.8)),
             new N("Public", 0.5)),
         new N("Program Files (x86)", 52.4,
-            new N("Steam", 47.8),
+            new N("Steam", 47.8, new N("steamapps", 46.9, new N("common", 46.5, new N("Neon Drift", 31.4), new N("Old Kingdoms", 12.6)))),
             new N("Microsoft", 3.1),
             new N("Epic Games", 1.2)),
         new N("Windows", 28.9,
@@ -126,6 +126,13 @@ public static class DemoData
             new N("Adobe", 5.4), new N("NVIDIA Corporation", 2.6), new N("Microsoft Office", 3.9), new N("Docker", 1.8)),
         new N("ProgramData", 5.1),
         new N("$Recycle.Bin", 3.2));
+
+    /// <summary>The drive check for the made-up drive, without touching the real one.</summary>
+    public static DriveCheck Check() => new(
+        path => path.EndsWith(@"weather-app\pubspec.yaml", StringComparison.Ordinal),
+        library => [new("1", "Neon Drift", Gb(31.4), DateTime.Now.AddDays(-9), Path.Combine(library, "steamapps", "common", "Neon Drift")),
+                    new("2", "Old Kingdoms", Gb(12.6), DateTime.Now.AddMonths(-7), Path.Combine(library, "steamapps", "common", "Old Kingdoms"))],
+        path => path.EndsWith("docker_data.vhdx", StringComparison.Ordinal) ? (true, "Docker") : null);
 
     const double RootFilesGb = 12.0; // pagefile.sys, hiberfil.sys…
 

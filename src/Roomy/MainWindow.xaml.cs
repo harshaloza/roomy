@@ -207,6 +207,10 @@ public partial class MainWindow : Window
             await Task.Delay(1300);
             Snap(dir, "05-space-map");
 
+            _vm.IsCheckTab = true;
+            await Task.Delay(700);
+            Snap(dir, "05b-drive-check");
+
             _vm.IsCleanupTab = true;
             await Task.Delay(500);
             _vm.CleanCommand.Execute(null);

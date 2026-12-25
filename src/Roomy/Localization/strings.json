@@ -2215,6 +2215,198 @@
       "zh-Hans": "在地图中显示",
       "vi": "Hiện trên bản đồ",
       "pt-BR": "Mostrar no mapa"
+    },
+    {
+      "key": "TabDriveCheck",
+      "en": "Drive check",
+      "ru": "Проверка диска",
+      "zh-Hans": "磁盘检查",
+      "vi": "Kiểm tra ổ đĩa",
+      "pt-BR": "Análise do disco"
+    },
+    {
+      "key": "CheckTitle",
+      "en": "What's taking the space, and what you can do about it",
+      "ru": "Что занимает место и что с этим делать",
+      "zh-Hans": "什么占用了空间，以及您可以怎么做",
+      "vi": "Thứ gì đang chiếm chỗ và bạn có thể làm gì",
+      "pt-BR": "O que ocupa espaço e o que você pode fazer"
+    },
+    {
+      "key": "CheckSummary",
+      "en": "About {0} here can be made or downloaded again, so it's the easiest space to get back. Roomy only explains here and doesn't delete anything.",
+      "ru": "Около {0} здесь можно создать или загрузить снова, поэтому это место проще всего освободить. Здесь Roomy только объясняет и ничего не удаляет.",
+      "zh-Hans": "这里约有 {0} 可以重新生成或重新下载，因此最容易腾出。Roomy 在此页面只做说明，不会删除任何内容。",
+      "vi": "Khoảng {0} ở đây có thể tạo hoặc tải lại, nên là phần dễ lấy lại nhất. Ở trang này Roomy chỉ giải thích, không xóa gì.",
+      "pt-BR": "Cerca de {0} aqui pode ser criado ou baixado de novo, então é o espaço mais fácil de recuperar. Aqui o Roomy só explica e não apaga nada."
+    },
+    {
+      "key": "CheckSummaryNone",
+      "en": "Nothing big here can simply be made or downloaded again. Roomy only explains here and doesn't delete anything.",
+      "ru": "Ничего крупного, что можно просто создать или загрузить снова, здесь нет. Здесь Roomy только объясняет и ничего не удаляет.",
+      "zh-Hans": "这里没有可以直接重新生成或重新下载的大型内容。Roomy 在此页面只做说明，不会删除任何内容。",
+      "vi": "Không có mục lớn nào ở đây có thể dễ dàng tạo hoặc tải lại. Ở trang này Roomy chỉ giải thích, không xóa gì.",
+      "pt-BR": "Nada grande aqui pode ser simplesmente criado ou baixado de novo. Aqui o Roomy só explica e não apaga nada."
+    },
+    {
+      "key": "CheckNothing",
+      "en": "Roomy doesn't recognize anything big on this drive. The Space map shows where the space went.",
+      "ru": "Roomy не нашёл на этом диске ничего крупного, что он знает. Куда ушло место, покажет карта места.",
+      "zh-Hans": "Roomy 没有在此驱动器上识别出大型内容。空间地图会显示空间的去向。",
+      "vi": "Roomy không nhận ra mục lớn nào trên ổ này. Bản đồ dung lượng sẽ cho biết dung lượng đã đi đâu.",
+      "pt-BR": "O Roomy não reconheceu nada grande neste disco. O Mapa do espaço mostra para onde o espaço foi."
+    },
+    {
+      "key": "BadgeComesBack",
+      "en": "COMES BACK",
+      "ru": "ПОЯВИТСЯ СНОВА",
+      "zh-Hans": "可重新生成",
+      "vi": "TỰ CÓ LẠI",
+      "pt-BR": "VOLTA SOZINHO"
+    },
+    {
+      "key": "BadgeKeep",
+      "en": "KEEP",
+      "ru": "НЕ ТРОГАТЬ",
+      "zh-Hans": "请保留",
+      "vi": "GIỮ LẠI",
+      "pt-BR": "MANTENHA"
+    },
+    {
+      "key": "WhyBuildOutput",
+      "en": "Made by your development tools from the code in {0}. The next build makes it again, only slower. If a finished app is in there, copy it out first.",
+      "ru": "Создано средствами разработки из кода в {0}. Следующая сборка создаст это снова, только медленнее. Если внутри есть готовое приложение, сначала скопируйте его.",
+      "zh-Hans": "由开发工具根据 {0} 中的代码生成。下次构建会重新生成，只是会慢一些。如果里面有已完成的应用，请先复制出来。",
+      "vi": "Do công cụ lập trình tạo ra từ mã trong {0}. Lần build sau sẽ tạo lại, chỉ là chậm hơn. Nếu trong đó có ứng dụng đã hoàn thành, hãy sao chép ra trước.",
+      "pt-BR": "Criado pelas ferramentas de desenvolvimento a partir do código em {0}. A próxima compilação cria tudo de novo, só que mais devagar. Se houver um app pronto ali, copie-o antes."
+    },
+    {
+      "key": "WhyProjectPackages",
+      "en": "Packages downloaded for the project in {0}. Your package manager can install them again with internet, but anything that runs from this folder stops working until then.",
+      "ru": "Пакеты, загруженные для проекта в {0}. Менеджер пакетов может установить их снова через интернет, но до этого всё, что запускается из этой папки, не будет работать.",
+      "zh-Hans": "为 {0} 中的项目下载的软件包。包管理器可以联网重新安装，但在此之前，从该文件夹运行的程序将无法使用。",
+      "vi": "Các gói đã tải cho dự án trong {0}. Trình quản lý gói có thể cài lại khi có mạng, nhưng cho đến lúc đó mọi thứ chạy từ thư mục này sẽ không hoạt động.",
+      "pt-BR": "Pacotes baixados para o projeto em {0}. O gerenciador de pacotes pode instalá-los de novo com internet, mas até lá tudo o que roda desta pasta para de funcionar."
+    },
+    {
+      "key": "WhyDevCache",
+      "en": "Downloads {0} keeps so builds are faster. It downloads them again when a project needs them. Close your development tools before clearing it.",
+      "ru": "Загрузки, которые {0} хранит для ускорения сборки. При необходимости они загрузятся снова. Перед очисткой закройте средства разработки.",
+      "zh-Hans": "{0} 为加快构建而保留的下载内容。项目需要时会重新下载。清理前请关闭开发工具。",
+      "vi": "Các bản tải {0} giữ lại để build nhanh hơn. Khi dự án cần, nó sẽ tải lại. Hãy đóng công cụ lập trình trước khi xóa.",
+      "pt-BR": "Downloads que o {0} guarda para compilar mais rápido. Ele baixa de novo quando um projeto precisa. Feche as ferramentas de desenvolvimento antes de limpar."
+    },
+    {
+      "key": "WhyDriverDownloads",
+      "en": "Installers for {0} drivers and updates, often including ones already installed or replaced. The app downloads what it needs again.",
+      "ru": "Установщики драйверов и обновлений {0}, часто уже установленных или устаревших. Приложение загрузит нужное снова.",
+      "zh-Hans": "{0} 驱动和更新的安装包，通常包括已安装或已被替换的版本。应用会重新下载所需内容。",
+      "vi": "Bộ cài driver và bản cập nhật {0}, thường gồm cả bản đã cài hoặc đã được thay thế. Ứng dụng sẽ tải lại những gì cần.",
+      "pt-BR": "Instaladores de drivers e atualizações da {0}, muitas vezes já instalados ou substituídos. O app baixa de novo o que precisar."
+    },
+    {
+      "key": "WhyAndroidEmulator",
+      "en": "The Android emulator \"{0}\", with the apps and data inside it. If you don't need it, delete it in Android Studio's Device Manager.",
+      "ru": "Эмулятор Android «{0}» вместе с приложениями и данными. Если он не нужен, удалите его в Device Manager в Android Studio.",
+      "zh-Hans": "Android 模拟器“{0}”，包含其中的应用和数据。如果不需要，请在 Android Studio 的 Device Manager 中删除。",
+      "vi": "Trình giả lập Android \"{0}\", gồm ứng dụng và dữ liệu bên trong. Nếu không cần, hãy xóa trong Device Manager của Android Studio.",
+      "pt-BR": "O emulador Android \"{0}\", com os apps e dados dentro dele. Se não precisar, exclua-o no Device Manager do Android Studio."
+    },
+    {
+      "key": "WhyAndroidImages",
+      "en": "Android versions for the emulator. Remove the ones you don't use in Android Studio's SDK Manager.",
+      "ru": "Версии Android для эмулятора. Ненужные можно удалить в SDK Manager в Android Studio.",
+      "zh-Hans": "模拟器使用的 Android 系统版本。不用的可在 Android Studio 的 SDK Manager 中移除。",
+      "vi": "Các phiên bản Android cho trình giả lập. Hãy gỡ bản không dùng trong SDK Manager của Android Studio.",
+      "pt-BR": "Versões do Android para o emulador. Remova as que não usa no SDK Manager do Android Studio."
+    },
+    {
+      "key": "WhyAiModels",
+      "en": "AI models downloaded for {0}. Remove the ones you don't use in the app itself. Downloading them again can take a while.",
+      "ru": "Модели ИИ, загруженные для {0}. Ненужные удалите в самом приложении. Повторная загрузка может занять время.",
+      "zh-Hans": "为 {0} 下载的 AI 模型。不用的请在应用内删除。重新下载可能需要较长时间。",
+      "vi": "Các mô hình AI đã tải cho {0}. Hãy xóa mô hình không dùng ngay trong ứng dụng. Tải lại có thể mất một lúc.",
+      "pt-BR": "Modelos de IA baixados para o {0}. Remova os que não usa no próprio app. Baixá-los de novo pode demorar."
+    },
+    {
+      "key": "WhySteamGame",
+      "en": "If you're done with it, uninstall it in Steam. Steam can also move it to another drive.",
+      "ru": "Если игра больше не нужна, удалите её в Steam. Steam также может перенести её на другой диск.",
+      "zh-Hans": "如果不再玩，请在 Steam 中卸载。Steam 也可以将其移动到其他驱动器。",
+      "vi": "Nếu không chơi nữa, hãy gỡ trong Steam. Steam cũng có thể chuyển nó sang ổ khác.",
+      "pt-BR": "Se não joga mais, desinstale no Steam. O Steam também pode movê-lo para outro disco."
+    },
+    {
+      "key": "WhyUnknownGame",
+      "en": "Steam has no record of this game in this library. It may be left over, or come from another installer: look for an uninstaller in the folder before you delete it.",
+      "ru": "В этой библиотеке Steam нет записи об этой игре. Возможно, это остатки или игра установлена иначе: прежде чем удалять папку, поищите в ней программу удаления.",
+      "zh-Hans": "Steam 在此库中没有这个游戏的记录。它可能是残留文件，也可能来自其他安装程序：删除前请先在文件夹中查找卸载程序。",
+      "vi": "Steam không có thông tin về trò chơi này trong thư viện này. Có thể là phần còn sót, hoặc do bộ cài khác: hãy tìm trình gỡ cài đặt trong thư mục trước khi xóa.",
+      "pt-BR": "O Steam não tem registro deste jogo nesta biblioteca. Pode ser uma sobra ou ter vindo de outro instalador: procure um desinstalador na pasta antes de excluir."
+    },
+    {
+      "key": "WhyPhoneBackup",
+      "en": "Backups of an iPhone or iPad. Only remove one if you're sure you have a newer backup.",
+      "ru": "Резервные копии iPhone или iPad. Удаляйте, только если точно есть более новая копия.",
+      "zh-Hans": "iPhone 或 iPad 的备份。只有确定有更新的备份时才删除。",
+      "vi": "Bản sao lưu iPhone hoặc iPad. Chỉ xóa khi chắc chắn đã có bản mới hơn.",
+      "pt-BR": "Backups de um iPhone ou iPad. Só remova se tiver certeza de que há um backup mais novo."
+    },
+    {
+      "key": "WhyDownloads",
+      "en": "Files you downloaded yourself. Look through them for old installers, videos and archives.",
+      "ru": "Файлы, которые вы загрузили сами. Поищите среди них старые установщики, видео и архивы.",
+      "zh-Hans": "您自己下载的文件。看看有没有旧的安装包、视频和压缩包。",
+      "vi": "Các tệp bạn tự tải về. Hãy xem có bộ cài, video hay tệp nén cũ nào không.",
+      "pt-BR": "Arquivos que você mesmo baixou. Procure instaladores, vídeos e arquivos compactados antigos."
+    },
+    {
+      "key": "WhyHibernationFile",
+      "en": "Windows saves your open apps here when the PC hibernates. If you don't use that, turn it off under Cleanup. Don't delete the file.",
+      "ru": "Сюда Windows сохраняет открытые приложения при гибернации. Если вы ей не пользуетесь, отключите её на вкладке «Очистка». Сам файл не удаляйте.",
+      "zh-Hans": "电脑休眠时，Windows 会把打开的应用保存在这里。如果不使用休眠，请在“清理”中关闭。不要直接删除该文件。",
+      "vi": "Windows lưu các ứng dụng đang mở vào đây khi máy ngủ đông. Nếu không dùng, hãy tắt trong tab Dọn dẹp. Đừng xóa tệp này.",
+      "pt-BR": "O Windows salva aqui os apps abertos quando o PC hiberna. Se não usa isso, desative em Limpeza. Não exclua o arquivo."
+    },
+    {
+      "key": "WhyLinuxDisk",
+      "en": "Everything in your {0} (WSL) is inside this one file, so never delete it. Clean up inside Linux, or move it to another drive.",
+      "ru": "В этом файле хранится всё содержимое {0} (WSL), поэтому не удаляйте его. Освободите место внутри Linux или перенесите его на другой диск.",
+      "zh-Hans": "{0} (WSL) 的所有内容都在这个文件里，切勿删除。请在 Linux 内清理，或将其移动到其他驱动器。",
+      "vi": "Toàn bộ {0} (WSL) nằm trong một tệp này, nên đừng xóa. Hãy dọn bên trong Linux hoặc chuyển sang ổ khác.",
+      "pt-BR": "Tudo do seu {0} (WSL) está neste único arquivo, então nunca o exclua. Limpe dentro do Linux ou mova-o para outro disco."
+    },
+    {
+      "key": "WhyDockerDisk",
+      "en": "All your Docker images, containers and volumes are inside this one file, so never delete it. Remove what you don't use in Docker itself.",
+      "ru": "В этом файле все образы, контейнеры и тома Docker, поэтому не удаляйте его. Ненужное удаляйте в самом Docker.",
+      "zh-Hans": "您的所有 Docker 镜像、容器和卷都在这个文件里，切勿删除。请在 Docker 中移除不用的内容。",
+      "vi": "Toàn bộ image, container và volume của Docker nằm trong một tệp này, nên đừng xóa. Hãy gỡ thứ không dùng ngay trong Docker.",
+      "pt-BR": "Todas as imagens, contêineres e volumes do Docker estão neste único arquivo, então nunca o exclua. Remova o que não usa no próprio Docker."
+    },
+    {
+      "key": "WhyPageFile",
+      "en": "Windows uses this when memory runs short, so it grows when heavy apps run together. Closing them lets Windows shrink it again.",
+      "ru": "Windows использует этот файл, когда не хватает памяти, поэтому он растёт при работе тяжёлых приложений. Закройте их, и Windows сможет его уменьшить.",
+      "zh-Hans": "内存不足时 Windows 会使用此文件，因此同时运行大型应用时它会变大。关闭这些应用后，Windows 可以将其缩小。",
+      "vi": "Windows dùng tệp này khi thiếu bộ nhớ, nên nó lớn lên khi nhiều ứng dụng nặng chạy cùng lúc. Đóng chúng lại thì Windows có thể thu nhỏ nó.",
+      "pt-BR": "O Windows usa este arquivo quando falta memória, então ele cresce com vários apps pesados abertos. Feche-os e o Windows poderá reduzi-lo."
+    },
+    {
+      "key": "WhyInstallerFiles",
+      "en": "Windows needs these files to update, repair or remove your apps. Deleting them breaks that.",
+      "ru": "Эти файлы нужны Windows, чтобы обновлять, восстанавливать и удалять приложения. Без них это перестанет работать.",
+      "zh-Hans": "Windows 需要这些文件来更新、修复或卸载应用。删除后这些功能会失效。",
+      "vi": "Windows cần các tệp này để cập nhật, sửa hoặc gỡ ứng dụng. Xóa đi sẽ làm hỏng việc đó.",
+      "pt-BR": "O Windows precisa destes arquivos para atualizar, reparar ou remover seus apps. Excluí-los quebra isso."
+    },
+    {
+      "key": "WhyWindowsComponents",
+      "en": "Windows' own parts and updates. It looks bigger than it is, because many files are counted twice. Never delete it by hand.",
+      "ru": "Компоненты и обновления самой Windows. Папка кажется больше, чем есть, потому что многие файлы считаются дважды. Не удаляйте её вручную.",
+      "zh-Hans": "Windows 自身的组件和更新。它看起来比实际大，因为许多文件被重复计算。切勿手动删除。",
+      "vi": "Các thành phần và bản cập nhật của chính Windows. Trông lớn hơn thực tế vì nhiều tệp bị tính hai lần. Đừng xóa thủ công.",
+      "pt-BR": "Componentes e atualizações do próprio Windows. Parece maior do que é, porque muitos arquivos são contados duas vezes. Nunca exclua manualmente."
     }
   ]
 }

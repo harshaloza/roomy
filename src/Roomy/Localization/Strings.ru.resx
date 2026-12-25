@@ -835,4 +835,76 @@
   <data name="ShowInMap" xml:space="preserve">
     <value>Показать на карте</value>
   </data>
+  <data name="TabDriveCheck" xml:space="preserve">
+    <value>Проверка диска</value>
+  </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Что занимает место и что с этим делать</value>
+  </data>
+  <data name="CheckSummary" xml:space="preserve">
+    <value>Около {0} здесь можно создать или загрузить снова, поэтому это место проще всего освободить. Здесь Roomy только объясняет и ничего не удаляет.</value>
+  </data>
+  <data name="CheckSummaryNone" xml:space="preserve">
+    <value>Ничего крупного, что можно просто создать или загрузить снова, здесь нет. Здесь Roomy только объясняет и ничего не удаляет.</value>
+  </data>
+  <data name="CheckNothing" xml:space="preserve">
+    <value>Roomy не нашёл на этом диске ничего крупного, что он знает. Куда ушло место, покажет карта места.</value>
+  </data>
+  <data name="BadgeComesBack" xml:space="preserve">
+    <value>ПОЯВИТСЯ СНОВА</value>
+  </data>
+  <data name="BadgeKeep" xml:space="preserve">
+    <value>НЕ ТРОГАТЬ</value>
+  </data>
+  <data name="WhyBuildOutput" xml:space="preserve">
+    <value>Создано средствами разработки из кода в {0}. Следующая сборка создаст это снова, только медленнее. Если внутри есть готовое приложение, сначала скопируйте его.</value>
+  </data>
+  <data name="WhyProjectPackages" xml:space="preserve">
+    <value>Пакеты, загруженные для проекта в {0}. Менеджер пакетов может установить их снова через интернет, но до этого всё, что запускается из этой папки, не будет работать.</value>
+  </data>
+  <data name="WhyDevCache" xml:space="preserve">
+    <value>Загрузки, которые {0} хранит для ускорения сборки. При необходимости они загрузятся снова. Перед очисткой закройте средства разработки.</value>
+  </data>
+  <data name="WhyDriverDownloads" xml:space="preserve">
+    <value>Установщики драйверов и обновлений {0}, часто уже установленных или устаревших. Приложение загрузит нужное снова.</value>
+  </data>
+  <data name="WhyAndroidEmulator" xml:space="preserve">
+    <value>Эмулятор Android «{0}» вместе с приложениями и данными. Если он не нужен, удалите его в Device Manager в Android Studio.</value>
+  </data>
+  <data name="WhyAndroidImages" xml:space="preserve">
+    <value>Версии Android для эмулятора. Ненужные можно удалить в SDK Manager в Android Studio.</value>
+  </data>
+  <data name="WhyAiModels" xml:space="preserve">
+    <value>Модели ИИ, загруженные для {0}. Ненужные удалите в самом приложении. Повторная загрузка может занять время.</value>
+  </data>
+  <data name="WhySteamGame" xml:space="preserve">
+    <value>Если игра больше не нужна, удалите её в Steam. Steam также может перенести её на другой диск.</value>
+  </data>
+  <data name="WhyUnknownGame" xml:space="preserve">
+    <value>В этой библиотеке Steam нет записи об этой игре. Возможно, это остатки или игра установлена иначе: прежде чем удалять папку, поищите в ней программу удаления.</value>
+  </data>
+  <data name="WhyPhoneBackup" xml:space="preserve">
+    <value>Резервные копии iPhone или iPad. Удаляйте, только если точно есть более новая копия.</value>
+  </data>
+  <data name="WhyDownloads" xml:space="preserve">
+    <value>Файлы, которые вы загрузили сами. Поищите среди них старые установщики, видео и архивы.</value>
+  </data>
+  <data name="WhyHibernationFile" xml:space="preserve">
+    <value>Сюда Windows сохраняет открытые приложения при гибернации. Если вы ей не пользуетесь, отключите её на вкладке «Очистка». Сам файл не удаляйте.</value>
+  </data>
+  <data name="WhyLinuxDisk" xml:space="preserve">
+    <value>В этом файле хранится всё содержимое {0} (WSL), поэтому не удаляйте его. Освободите место внутри Linux или перенесите его на другой диск.</value>
+  </data>
+  <data name="WhyDockerDisk" xml:space="preserve">
+    <value>В этом файле все образы, контейнеры и тома Docker, поэтому не удаляйте его. Ненужное удаляйте в самом Docker.</value>
+  </data>
+  <data name="WhyPageFile" xml:space="preserve">
+    <value>Windows использует этот файл, когда не хватает памяти, поэтому он растёт при работе тяжёлых приложений. Закройте их, и Windows сможет его уменьшить.</value>
+  </data>
+  <data name="WhyInstallerFiles" xml:space="preserve">
+    <value>Эти файлы нужны Windows, чтобы обновлять, восстанавливать и удалять приложения. Без них это перестанет работать.</value>
+  </data>
+  <data name="WhyWindowsComponents" xml:space="preserve">
+    <value>Компоненты и обновления самой Windows. Папка кажется больше, чем есть, потому что многие файлы считаются дважды. Не удаляйте её вручную.</value>
+  </data>
 </root>

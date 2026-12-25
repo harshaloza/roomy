@@ -53,7 +53,7 @@ Most cleaners stick to temp files and the Recycle Bin, and Windows' own tools mi
 | 🗂️ | Leftover AppData folders from apps you've uninstalled (50 MB+, untouched for 3+ months) | Your call |
 | 💤 | The hidden hibernation file, often 6–16 GB (turns hibernation off through Windows, and back on from Settings) | Your call |
 
-Plus a **Space map** that lets you click down through any drive folder by folder, see the biggest files on your PC, and find out **what grew** since an earlier scan.
+Plus a **Space map** that lets you click down through any drive folder by folder, see the biggest files on your PC, and find out **what grew** since an earlier scan. And a **Drive check** that explains the big things on a drive in plain words: what can be made or downloaded again, what is your call, and what to leave alone.
 
 ## Background checks
 

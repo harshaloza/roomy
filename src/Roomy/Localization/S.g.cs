@@ -837,4 +837,76 @@ public static class S
 
     /// <summary>Show in the map</summary>
     public static string ShowInMap => Loc.Get("ShowInMap");
+
+    /// <summary>Drive check</summary>
+    public static string TabDriveCheck => Loc.Get("TabDriveCheck");
+
+    /// <summary>What's taking the space, and what you can do about it</summary>
+    public static string CheckTitle => Loc.Get("CheckTitle");
+
+    /// <summary>About {0} here can be made or downloaded again, so it's the easiest space to get back. Roomy only explains here and doesn't delete anything.</summary>
+    public static string CheckSummary => Loc.Get("CheckSummary");
+
+    /// <summary>Nothing big here can simply be made or downloaded again. Roomy only explains here and doesn't delete anything.</summary>
+    public static string CheckSummaryNone => Loc.Get("CheckSummaryNone");
+
+    /// <summary>Roomy doesn't recognize anything big on this drive. The Space map shows where the space went.</summary>
+    public static string CheckNothing => Loc.Get("CheckNothing");
+
+    /// <summary>COMES BACK</summary>
+    public static string BadgeComesBack => Loc.Get("BadgeComesBack");
+
+    /// <summary>KEEP</summary>
+    public static string BadgeKeep => Loc.Get("BadgeKeep");
+
+    /// <summary>Made by your development tools from the code in {0}. The next build makes it again, only slower. If a finished app is in there, copy it out first.</summary>
+    public static string WhyBuildOutput => Loc.Get("WhyBuildOutput");
+
+    /// <summary>Packages downloaded for the project in {0}. Your package manager can install them again with internet, but anything that runs from this folder stops working until then.</summary>
+    public static string WhyProjectPackages => Loc.Get("WhyProjectPackages");
+
+    /// <summary>Downloads {0} keeps so builds are faster. It downloads them again when a project needs them. Close your development tools before clearing it.</summary>
+    public static string WhyDevCache => Loc.Get("WhyDevCache");
+
+    /// <summary>Installers for {0} drivers and updates, often including ones already installed or replaced. The app downloads what it needs again.</summary>
+    public static string WhyDriverDownloads => Loc.Get("WhyDriverDownloads");
+
+    /// <summary>The Android emulator "{0}", with the apps and data inside it. If you don't need it, delete it in Android Studio's Device Manager.</summary>
+    public static string WhyAndroidEmulator => Loc.Get("WhyAndroidEmulator");
+
+    /// <summary>Android versions for the emulator. Remove the ones you don't use in Android Studio's SDK Manager.</summary>
+    public static string WhyAndroidImages => Loc.Get("WhyAndroidImages");
+
+    /// <summary>AI models downloaded for {0}. Remove the ones you don't use in the app itself. Downloading them again can take a while.</summary>
+    public static string WhyAiModels => Loc.Get("WhyAiModels");
+
+    /// <summary>If you're done with it, uninstall it in Steam. Steam can also move it to another drive.</summary>
+    public static string WhySteamGame => Loc.Get("WhySteamGame");
+
+    /// <summary>Steam has no record of this game in this library. It may be left over, or come from another installer: look for an uninstaller in the folder before you delete it.</summary>
+    public static string WhyUnknownGame => Loc.Get("WhyUnknownGame");
+
+    /// <summary>Backups of an iPhone or iPad. Only remove one if you're sure you have a newer backup.</summary>
+    public static string WhyPhoneBackup => Loc.Get("WhyPhoneBackup");
+
+    /// <summary>Files you downloaded yourself. Look through them for old installers, videos and archives.</summary>
+    public static string WhyDownloads => Loc.Get("WhyDownloads");
+
+    /// <summary>Windows saves your open apps here when the PC hibernates. If you don't use that, turn it off under Cleanup. Don't delete the file.</summary>
+    public static string WhyHibernationFile => Loc.Get("WhyHibernationFile");
+
+    /// <summary>Everything in your {0} (WSL) is inside this one file, so never delete it. Clean up inside Linux, or move it to another drive.</summary>
+    public static string WhyLinuxDisk => Loc.Get("WhyLinuxDisk");
+
+    /// <summary>All your Docker images, containers and volumes are inside this one file, so never delete it. Remove what you don't use in Docker itself.</summary>
+    public static string WhyDockerDisk => Loc.Get("WhyDockerDisk");
+
+    /// <summary>Windows uses this when memory runs short, so it grows when heavy apps run together. Closing them lets Windows shrink it again.</summary>
+    public static string WhyPageFile => Loc.Get("WhyPageFile");
+
+    /// <summary>Windows needs these files to update, repair or remove your apps. Deleting them breaks that.</summary>
+    public static string WhyInstallerFiles => Loc.Get("WhyInstallerFiles");
+
+    /// <summary>Windows' own parts and updates. It looks bigger than it is, because many files are counted twice. Never delete it by hand.</summary>
+    public static string WhyWindowsComponents => Loc.Get("WhyWindowsComponents");
 }

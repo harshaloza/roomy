@@ -835,4 +835,76 @@
   <data name="ShowInMap" xml:space="preserve">
     <value>Hiện trên bản đồ</value>
   </data>
+  <data name="TabDriveCheck" xml:space="preserve">
+    <value>Kiểm tra ổ đĩa</value>
+  </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>Thứ gì đang chiếm chỗ và bạn có thể làm gì</value>
+  </data>
+  <data name="CheckSummary" xml:space="preserve">
+    <value>Khoảng {0} ở đây có thể tạo hoặc tải lại, nên là phần dễ lấy lại nhất. Ở trang này Roomy chỉ giải thích, không xóa gì.</value>
+  </data>
+  <data name="CheckSummaryNone" xml:space="preserve">
+    <value>Không có mục lớn nào ở đây có thể dễ dàng tạo hoặc tải lại. Ở trang này Roomy chỉ giải thích, không xóa gì.</value>
+  </data>
+  <data name="CheckNothing" xml:space="preserve">
+    <value>Roomy không nhận ra mục lớn nào trên ổ này. Bản đồ dung lượng sẽ cho biết dung lượng đã đi đâu.</value>
+  </data>
+  <data name="BadgeComesBack" xml:space="preserve">
+    <value>TỰ CÓ LẠI</value>
+  </data>
+  <data name="BadgeKeep" xml:space="preserve">
+    <value>GIỮ LẠI</value>
+  </data>
+  <data name="WhyBuildOutput" xml:space="preserve">
+    <value>Do công cụ lập trình tạo ra từ mã trong {0}. Lần build sau sẽ tạo lại, chỉ là chậm hơn. Nếu trong đó có ứng dụng đã hoàn thành, hãy sao chép ra trước.</value>
+  </data>
+  <data name="WhyProjectPackages" xml:space="preserve">
+    <value>Các gói đã tải cho dự án trong {0}. Trình quản lý gói có thể cài lại khi có mạng, nhưng cho đến lúc đó mọi thứ chạy từ thư mục này sẽ không hoạt động.</value>
+  </data>
+  <data name="WhyDevCache" xml:space="preserve">
+    <value>Các bản tải {0} giữ lại để build nhanh hơn. Khi dự án cần, nó sẽ tải lại. Hãy đóng công cụ lập trình trước khi xóa.</value>
+  </data>
+  <data name="WhyDriverDownloads" xml:space="preserve">
+    <value>Bộ cài driver và bản cập nhật {0}, thường gồm cả bản đã cài hoặc đã được thay thế. Ứng dụng sẽ tải lại những gì cần.</value>
+  </data>
+  <data name="WhyAndroidEmulator" xml:space="preserve">
+    <value>Trình giả lập Android &quot;{0}&quot;, gồm ứng dụng và dữ liệu bên trong. Nếu không cần, hãy xóa trong Device Manager của Android Studio.</value>
+  </data>
+  <data name="WhyAndroidImages" xml:space="preserve">
+    <value>Các phiên bản Android cho trình giả lập. Hãy gỡ bản không dùng trong SDK Manager của Android Studio.</value>
+  </data>
+  <data name="WhyAiModels" xml:space="preserve">
+    <value>Các mô hình AI đã tải cho {0}. Hãy xóa mô hình không dùng ngay trong ứng dụng. Tải lại có thể mất một lúc.</value>
+  </data>
+  <data name="WhySteamGame" xml:space="preserve">
+    <value>Nếu không chơi nữa, hãy gỡ trong Steam. Steam cũng có thể chuyển nó sang ổ khác.</value>
+  </data>
+  <data name="WhyUnknownGame" xml:space="preserve">
+    <value>Steam không có thông tin về trò chơi này trong thư viện này. Có thể là phần còn sót, hoặc do bộ cài khác: hãy tìm trình gỡ cài đặt trong thư mục trước khi xóa.</value>
+  </data>
+  <data name="WhyPhoneBackup" xml:space="preserve">
+    <value>Bản sao lưu iPhone hoặc iPad. Chỉ xóa khi chắc chắn đã có bản mới hơn.</value>
+  </data>
+  <data name="WhyDownloads" xml:space="preserve">
+    <value>Các tệp bạn tự tải về. Hãy xem có bộ cài, video hay tệp nén cũ nào không.</value>
+  </data>
+  <data name="WhyHibernationFile" xml:space="preserve">
+    <value>Windows lưu các ứng dụng đang mở vào đây khi máy ngủ đông. Nếu không dùng, hãy tắt trong tab Dọn dẹp. Đừng xóa tệp này.</value>
+  </data>
+  <data name="WhyLinuxDisk" xml:space="preserve">
+    <value>Toàn bộ {0} (WSL) nằm trong một tệp này, nên đừng xóa. Hãy dọn bên trong Linux hoặc chuyển sang ổ khác.</value>
+  </data>
+  <data name="WhyDockerDisk" xml:space="preserve">
+    <value>Toàn bộ image, container và volume của Docker nằm trong một tệp này, nên đừng xóa. Hãy gỡ thứ không dùng ngay trong Docker.</value>
+  </data>
+  <data name="WhyPageFile" xml:space="preserve">
+    <value>Windows dùng tệp này khi thiếu bộ nhớ, nên nó lớn lên khi nhiều ứng dụng nặng chạy cùng lúc. Đóng chúng lại thì Windows có thể thu nhỏ nó.</value>
+  </data>
+  <data name="WhyInstallerFiles" xml:space="preserve">
+    <value>Windows cần các tệp này để cập nhật, sửa hoặc gỡ ứng dụng. Xóa đi sẽ làm hỏng việc đó.</value>
+  </data>
+  <data name="WhyWindowsComponents" xml:space="preserve">
+    <value>Các thành phần và bản cập nhật của chính Windows. Trông lớn hơn thực tế vì nhiều tệp bị tính hai lần. Đừng xóa thủ công.</value>
+  </data>
 </root>

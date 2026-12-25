@@ -835,4 +835,76 @@
   <data name="ShowInMap" xml:space="preserve">
     <value>在地图中显示</value>
   </data>
+  <data name="TabDriveCheck" xml:space="preserve">
+    <value>磁盘检查</value>
+  </data>
+  <data name="CheckTitle" xml:space="preserve">
+    <value>什么占用了空间，以及您可以怎么做</value>
+  </data>
+  <data name="CheckSummary" xml:space="preserve">
+    <value>这里约有 {0} 可以重新生成或重新下载，因此最容易腾出。Roomy 在此页面只做说明，不会删除任何内容。</value>
+  </data>
+  <data name="CheckSummaryNone" xml:space="preserve">
+    <value>这里没有可以直接重新生成或重新下载的大型内容。Roomy 在此页面只做说明，不会删除任何内容。</value>
+  </data>
+  <data name="CheckNothing" xml:space="preserve">
+    <value>Roomy 没有在此驱动器上识别出大型内容。空间地图会显示空间的去向。</value>
+  </data>
+  <data name="BadgeComesBack" xml:space="preserve">
+    <value>可重新生成</value>
+  </data>
+  <data name="BadgeKeep" xml:space="preserve">
+    <value>请保留</value>
+  </data>
+  <data name="WhyBuildOutput" xml:space="preserve">
+    <value>由开发工具根据 {0} 中的代码生成。下次构建会重新生成，只是会慢一些。如果里面有已完成的应用，请先复制出来。</value>
+  </data>
+  <data name="WhyProjectPackages" xml:space="preserve">
+    <value>为 {0} 中的项目下载的软件包。包管理器可以联网重新安装，但在此之前，从该文件夹运行的程序将无法使用。</value>
+  </data>
+  <data name="WhyDevCache" xml:space="preserve">
+    <value>{0} 为加快构建而保留的下载内容。项目需要时会重新下载。清理前请关闭开发工具。</value>
+  </data>
+  <data name="WhyDriverDownloads" xml:space="preserve">
+    <value>{0} 驱动和更新的安装包，通常包括已安装或已被替换的版本。应用会重新下载所需内容。</value>
+  </data>
+  <data name="WhyAndroidEmulator" xml:space="preserve">
+    <value>Android 模拟器“{0}”，包含其中的应用和数据。如果不需要，请在 Android Studio 的 Device Manager 中删除。</value>
+  </data>
+  <data name="WhyAndroidImages" xml:space="preserve">
+    <value>模拟器使用的 Android 系统版本。不用的可在 Android Studio 的 SDK Manager 中移除。</value>
+  </data>
+  <data name="WhyAiModels" xml:space="preserve">
+    <value>为 {0} 下载的 AI 模型。不用的请在应用内删除。重新下载可能需要较长时间。</value>
+  </data>
+  <data name="WhySteamGame" xml:space="preserve">
+    <value>如果不再玩，请在 Steam 中卸载。Steam 也可以将其移动到其他驱动器。</value>
+  </data>
+  <data name="WhyUnknownGame" xml:space="preserve">
+    <value>Steam 在此库中没有这个游戏的记录。它可能是残留文件，也可能来自其他安装程序：删除前请先在文件夹中查找卸载程序。</value>
+  </data>
+  <data name="WhyPhoneBackup" xml:space="preserve">
+    <value>iPhone 或 iPad 的备份。只有确定有更新的备份时才删除。</value>
+  </data>
+  <data name="WhyDownloads" xml:space="preserve">
+    <value>您自己下载的文件。看看有没有旧的安装包、视频和压缩包。</value>
+  </data>
+  <data name="WhyHibernationFile" xml:space="preserve">
+    <value>电脑休眠时，Windows 会把打开的应用保存在这里。如果不使用休眠，请在“清理”中关闭。不要直接删除该文件。</value>
+  </data>
+  <data name="WhyLinuxDisk" xml:space="preserve">
+    <value>{0} (WSL) 的所有内容都在这个文件里，切勿删除。请在 Linux 内清理，或将其移动到其他驱动器。</value>
+  </data>
+  <data name="WhyDockerDisk" xml:space="preserve">
+    <value>您的所有 Docker 镜像、容器和卷都在这个文件里，切勿删除。请在 Docker 中移除不用的内容。</value>
+  </data>
+  <data name="WhyPageFile" xml:space="preserve">
+    <value>内存不足时 Windows 会使用此文件，因此同时运行大型应用时它会变大。关闭这些应用后，Windows 可以将其缩小。</value>
+  </data>
+  <data name="WhyInstallerFiles" xml:space="preserve">
+    <value>Windows 需要这些文件来更新、修复或卸载应用。删除后这些功能会失效。</value>
+  </data>
+  <data name="WhyWindowsComponents" xml:space="preserve">
+    <value>Windows 自身的组件和更新。它看起来比实际大，因为许多文件被重复计算。切勿手动删除。</value>
+  </data>
 </root>

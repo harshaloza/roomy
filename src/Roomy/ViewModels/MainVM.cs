@@ -231,29 +231,21 @@ public sealed class MainVM : ObservableObject
         CleanCommand.RaiseCanExecuteChanged();
     }
 
-    bool _spaceTab;
-    public bool IsCleanupTab
+    enum Tab { Cleanup, Space, Check }
+    Tab _tab;
+    public bool IsCleanupTab { get => _tab == Tab.Cleanup; set { if (value) Show(Tab.Cleanup); } }
+    public bool IsSpaceTab { get => _tab == Tab.Space; set { if (value) Show(Tab.Space); } }
+    /// <summary>Explains the same scan as the space map, so it needs one too.</summary>
+    public bool IsCheckTab { get => _tab == Tab.Check; set { if (value) Show(Tab.Check); } }
+
+    void Show(Tab tab)
     {
-        get => !_spaceTab;
-        set
-        {
-            if (!value || !_spaceTab) return;
-            _spaceTab = false;
-            Raise(nameof(IsCleanupTab));
-            Raise(nameof(IsSpaceTab));
-        }
-    }
-    public bool IsSpaceTab
-    {
-        get => _spaceTab;
-        set
-        {
-            if (!value || _spaceTab) return;
-            _spaceTab = true;
-            Raise(nameof(IsCleanupTab));
-            Raise(nameof(IsSpaceTab));
-            SpaceMap.EnsureScanned();
-        }
+        if (_tab == tab) return;
+        _tab = tab;
+        Raise(nameof(IsCleanupTab));
+        Raise(nameof(IsSpaceTab));
+        Raise(nameof(IsCheckTab));
+        if (tab != Tab.Cleanup) SpaceMap.EnsureScanned();
     }
 
     // ---------- cleaning ----------

@@ -28,6 +28,18 @@ public static class DiskLabel
         return null;
     }
 
+    /// <summary>Who a virtual disk belongs to: Docker, or a WSL distro by name. Null for any other file.</summary>
+    public static (bool Docker, string Name)? Owner(string fullPath) => Owner(fullPath, WslDisks());
+
+    internal static (bool Docker, string Name)? Owner(string fullPath, IEnumerable<(string Distro, string BasePath)> wsl)
+    {
+        if (Describe(fullPath, []) == S.DockerDisk) return (true, "Docker");
+        if (!fullPath.EndsWith(".vhdx", StringComparison.OrdinalIgnoreCase)) return null;
+        foreach (var (distro, basePath) in wsl)
+            if (fullPath.StartsWith(Unc(basePath).TrimEnd('\\') + @"\", StringComparison.OrdinalIgnoreCase)) return (false, distro);
+        return null;
+    }
+
     // Lxss stores some BasePath values with a \\?\ prefix; the scanned paths never have one.
     static string Unc(string path) =>
         path.StartsWith(@"\\?\", StringComparison.Ordinal) ? path[4..] : path;
